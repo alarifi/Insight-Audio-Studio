@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\AudioStudio.Core\AudioStudio.Core.csproj" />
+    <ProjectReference Include="..\AudioStudio.Infrastructure\AudioStudio.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.3.0" />
+    <PackageReference Include="TagLibSharp" Version="2.3.0" />
+    <Reference Include="Microsoft.ML.OnnxRuntime">
+      <HintPath Condition="Exists('..\..\..\AI Models\07_Developer_Tools\ONNX_Runtime_CUDA\Microsoft.ML.OnnxRuntime.dll')">..\..\..\AI Models\07_Developer_Tools\ONNX_Runtime_CUDA\Microsoft.ML.OnnxRuntime.dll</HintPath>
+      <HintPath Condition="!Exists('..\..\..\AI Models\07_Developer_Tools\ONNX_Runtime_CUDA\Microsoft.ML.OnnxRuntime.dll') and Exists('E:\PortableApps\insight software\AI Models\07_Developer_Tools\ONNX_Runtime_CUDA\Microsoft.ML.OnnxRuntime.dll')">E:\PortableApps\insight software\AI Models\07_Developer_Tools\ONNX_Runtime_CUDA\Microsoft.ML.OnnxRuntime.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>Assets\icons\ICO\AudioStudio_Icon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\icons\**\*.png" />
+    <Resource Include="Assets\icons\**\*.ico" />
+  </ItemGroup>
+
+</Project>

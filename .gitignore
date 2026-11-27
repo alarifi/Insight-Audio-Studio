@@ -1,0 +1,26 @@
+# Build outputs
+[Bb]in/
+[Oo]bj/
+Publish/
+*.user
+*.suo
+.vs/
+
+# Local archive & backups
+Archive/
+_backup_*/
+
+# Large AI model binaries (hosted in Releases / Hugging Face, >100MB GitHub limit)
+tools/Whisper/models/*.bin
+tools/Whisper/models/*.downloading
+*.onnx
+
+# Sensitive licensing generator & pre-generated keys
+Audio Studio generate_keys.py
+Audio Studio generate_keys.txt
+valid_serials.txt
+
+# Python & IDE caches
+__pycache__/
+.pytest_cache/
+*.pyc

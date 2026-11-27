@@ -1,0 +1,38 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Application and shell -->
+    <BitmapImage x:Key="IconApp" UriSource="icons/PNG_64/AudioStudio_Icon.png" />
+    <BitmapImage x:Key="IconHome" UriSource="icons/PNG_48/dashboard_home.png" />
+    <BitmapImage x:Key="IconSettings" UriSource="icons/PNG_48/settings_gear.png" />
+    <BitmapImage x:Key="IconAbout" UriSource="icons/PNG_48/about_info.png" />
+
+    <!-- Main tools -->
+    <BitmapImage x:Key="IconStemSeparation" UriSource="icons/PNG_48/ai_vocal_separation.png" />
+    <BitmapImage x:Key="IconTranscription" UriSource="icons/PNG_48/transcription_subtitles.png" />
+    <BitmapImage x:Key="IconEnhancement" UriSource="icons/PNG_48/speaker_audio_enhance.png" />
+    <BitmapImage x:Key="IconEffects" UriSource="icons/PNG_48/spatial_effects.png" />
+    <BitmapImage x:Key="IconTrimmer" UriSource="icons/PNG_48/audio_trimmer.png" />
+    <BitmapImage x:Key="IconMerger" UriSource="icons/PNG_48/audio_merger.png" />
+    <BitmapImage x:Key="IconConverter" UriSource="icons/PNG_48/audio_convert_sync.png" />
+    <BitmapImage x:Key="IconCoverArt" UriSource="icons/PNG_48/cover_art_visuals.png" />
+    <BitmapImage x:Key="IconMetadata" UriSource="icons/PNG_48/metadata_editor.png" />
+
+    <!-- Supporting actions and features with modern, crisp icons -->
+    <BitmapImage x:Key="IconFolderAudio" UriSource="icons/PNG_96/folder_audio.png" />
+    <BitmapImage x:Key="IconFolderAudioAlt" UriSource="icons/PNG_48/folder_audio_output.png" />
+    <BitmapImage x:Key="IconOpenFolder" UriSource="icons/PNG_48/open_folder.png" />
+    <BitmapImage x:Key="IconCleanTemp" UriSource="icons/PNG_48/clean_temp.png" />
+    <BitmapImage x:Key="IconTranslate" UriSource="icons/PNG_48/translate_language.png" />
+    <BitmapImage x:Key="IconAiChip" UriSource="icons/PNG_48/ai_chip.png" />
+    <BitmapImage x:Key="IconPrecisionTarget" UriSource="icons/PNG_48/precision_target.png" />
+    <BitmapImage x:Key="IconFastMode" UriSource="icons/PNG_48/fast_mode.png" />
+    <BitmapImage x:Key="IconWaveform" UriSource="icons/PNG_48/waveform.png" />
+    <BitmapImage x:Key="IconMusic" UriSource="icons/PNG_48/background_music.png" />
+    <BitmapImage x:Key="IconCleanSpeech" UriSource="icons/PNG_48/clean_vocals.png" />
+    <BitmapImage x:Key="IconVerified" UriSource="icons/PNG_48/status_verified.png" />
+
+    <!-- Media controls -->
+    <BitmapImage x:Key="IconPlay" UriSource="icons/PNG_24/play_start.png" />
+    <BitmapImage x:Key="IconPause" UriSource="icons/PNG_24/pause_button.png" />
+    <BitmapImage x:Key="IconStop" UriSource="icons/PNG_24/stop_button.png" />
+</ResourceDictionary>

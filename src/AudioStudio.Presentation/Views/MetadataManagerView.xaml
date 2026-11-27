@@ -1,0 +1,719 @@
+﻿<UserControl x:Class="AudioStudio.Presentation.Views.MetadataManagerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:helpers="clr-namespace:AudioStudio.Presentation.Helpers"
+             mc:Ignorable="d"
+             d:DesignHeight="700" d:DesignWidth="980"
+             Foreground="#E2E8F0">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <helpers:EnumToBooleanConverter x:Key="EnumToBooleanConverter"/>
+
+        <Style x:Key="GlassCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="#121620"/>
+            <Setter Property="BorderBrush" Value="#263042"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="10"/>
+        </Style>
+
+        <Style x:Key="FieldBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="#171C27"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#34415A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+            <Setter Property="FontSize" Value="11.5"/>
+        </Style>
+
+        <Style x:Key="ComboBoxFieldStyle" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="Background" Value="#171C27"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#34415A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+
+        <Style TargetType="GridViewColumnHeader">
+            <Setter Property="Background" Value="#252D3F"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+            <Setter Property="BorderBrush" Value="#34415A"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        </Style>
+
+        <Style x:Key="SegmentButtonStyle" TargetType="RadioButton">
+            <Setter Property="Background" Value="#171C27"/>
+            <Setter Property="Foreground" Value="#AEB8C8"/>
+            <Setter Property="BorderBrush" Value="#34415A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="7,6"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="FontSize" Value="10.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#321B43"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#B255FA"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#20283A"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#D27BFF"/>
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsMouseOver" Value="True"/>
+                                    <Condition Property="IsChecked" Value="True"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="Bd" Property="Background" Value="#3A2050"/>
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SmallActionButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#252D3F"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#4A5C7A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Margin" Value="0,0,6,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#34415A"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#D27BFF"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Background" Value="#18202B"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#253041"/>
+                                <Setter Property="Foreground" Value="#667085"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryActionButtonStyle" TargetType="Button" BasedOn="{StaticResource SmallActionButtonStyle}">
+            <Setter Property="Background" Value="#B255FA"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#9E35EB"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#C275FF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ListViewItem">
+            <Setter Property="Margin" Value="0,0,0,4"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="Background" Value="#171C27"/>
+            <Setter Property="BorderBrush" Value="#2C3445"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListViewItem">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#B255FA"/>
+                                <Setter TargetName="Bd" Property="Background" Value="#23182F"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#D27BFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="10,4,10,6" FlowDirection="{DynamicResource AppFlowDirection}" AllowDrop="True" Drop="UserControl_Drop">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Margin="0,0,0,6" Padding="12,6" Background="#13161F" BorderBrush="#222736" BorderThickness="1" CornerRadius="8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource TabMetadata}" FontSize="18" FontWeight="Bold" Foreground="#B255FA"/>
+                    <TextBlock Text="{DynamicResource MetaSubheader}" FontSize="11.5" Foreground="#8E9AA8" Margin="0,1,0,0"/>
+                </StackPanel>
+                <Border Grid.Column="1" Background="#2A1530" BorderBrush="#B255FA" BorderThickness="1" CornerRadius="8" Padding="10,4" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding StatusText}" FontSize="11" Foreground="#D27BFF" FontWeight="SemiBold"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.95*"/>
+                <ColumnDefinition Width="1.55*"/>
+                <ColumnDefinition Width="0.95*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0" Margin="0,0,6,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Border Style="{StaticResource GlassCardStyle}" Grid.Row="0" Margin="0,0,0,8">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="{DynamicResource MetaFiles}" FontSize="12.5" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,8"/>
+                        <WrapPanel Grid.Row="1" Margin="0,0,0,8">
+                            <Button Content="{DynamicResource MetaAddFiles}" Command="{Binding SelectFilesCommand}" Style="{StaticResource SmallActionButtonStyle}"/>
+                            <Button Content="{DynamicResource MetaRemoveSel}" Command="{Binding RemoveSelectedCommand}" Style="{StaticResource SmallActionButtonStyle}"/>
+                            <Button Content="{DynamicResource MetaRemoveAll}" Command="{Binding RemoveAllCommand}" Style="{StaticResource SmallActionButtonStyle}"/>
+                            <Button Content="{DynamicResource MetaSelectAll}" Command="{Binding SelectAllCommand}" Style="{StaticResource SmallActionButtonStyle}"/>
+                            <Button Content="{DynamicResource MetaInvertSel}" Command="{Binding InvertSelectionCommand}" Style="{StaticResource SmallActionButtonStyle}"/>
+                            <Button Content="{DynamicResource MetaMoveUp}" Command="{Binding MoveUpCommand}" Style="{StaticResource SmallActionButtonStyle}"/>
+                            <Button Content="{DynamicResource MetaMoveDown}" Command="{Binding MoveDownCommand}" Style="{StaticResource SmallActionButtonStyle}"/>
+                        </WrapPanel>
+
+                        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,6"><TextBlock Text="{DynamicResource MetaFilesCountLabel}" Foreground="#B255FA" FontSize="11"/><TextBlock Text="{Binding Files.Count}" Foreground="#B255FA" FontSize="11" Margin="4,0,0,0"/></StackPanel>
+                        <ListView Grid.Row="3" ItemsSource="{Binding Files}" SelectedItem="{Binding SelectedFile, Mode=TwoWay}"
+                                  Background="Transparent" BorderThickness="0"
+                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                  ScrollViewer.VerticalScrollBarVisibility="Auto">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid MinWidth="0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="34"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding FileName}" Foreground="#FFFFFF" VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis" ToolTip="{Binding FilePath}"
+                                                   FlowDirection="LeftToRight" TextAlignment="Left"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource GlassCardStyle}" Grid.Row="1">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource MetaMiniPlayer}" FontSize="12.5" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,8"/>
+                        <Border Height="52" Background="#171C27" BorderBrush="#34415A" BorderThickness="1" CornerRadius="8" Padding="8" Margin="0,0,0,8">
+                            <StackPanel>
+                                <TextBlock Text="{Binding MiniPlayerStatus}" Foreground="#B255FA" FontSize="11"/>
+                                <TextBlock Text="{Binding SelectedFile.FileName}" Foreground="#FFFFFF" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </Border>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="{DynamicResource CommonPlay}" Command="{Binding PlayPreviewCommand}" Style="{StaticResource SmallActionButtonStyle}"/>
+                            <Button Content="{DynamicResource CommonPause}" Command="{Binding PausePreviewCommand}" Style="{StaticResource SmallActionButtonStyle}"/>
+                            <Button Content="{DynamicResource CommonStop}" Command="{Binding StopPreviewCommand}" Style="{StaticResource SmallActionButtonStyle}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid Grid.Column="1" Margin="0,0,6,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Style="{StaticResource GlassCardStyle}" Grid.Row="0" Margin="0,0,0,8">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource MetaSections}" FontSize="12.5" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,8"/>
+                        <UniformGrid Columns="3" Rows="3" Margin="-3,-3,-3,-3">
+                            <RadioButton Style="{StaticResource SegmentButtonStyle}" Content="{DynamicResource MetaBasicInfo}" IsChecked="{Binding CurrentSection, Mode=TwoWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Basic}"/>
+                            <RadioButton Style="{StaticResource SegmentButtonStyle}" Content="{DynamicResource MetaAdvancedInfo}" IsChecked="{Binding CurrentSection, Mode=TwoWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Advanced}"/>
+                            <RadioButton Style="{StaticResource SegmentButtonStyle}" Content="{DynamicResource MetaCover}" IsChecked="{Binding CurrentSection, Mode=TwoWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Cover}"/>
+                            <RadioButton Style="{StaticResource SegmentButtonStyle}" Content="{DynamicResource MetaBatchEdit}" IsChecked="{Binding CurrentSection, Mode=TwoWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Batch}"/>
+                            <RadioButton Style="{StaticResource SegmentButtonStyle}" Content="{DynamicResource MetaTechInfo}" IsChecked="{Binding CurrentSection, Mode=TwoWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Technical}"/>
+                            <RadioButton Style="{StaticResource SegmentButtonStyle}" Content="{DynamicResource MetaRename}" IsChecked="{Binding CurrentSection, Mode=TwoWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Rename}"/>
+                            <RadioButton Style="{StaticResource SegmentButtonStyle}" Content="{DynamicResource MetaRecognition}" IsChecked="{Binding CurrentSection, Mode=TwoWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Recognition}"/>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly">
+                    <Grid Margin="0,0,4,4">
+                    <Border Style="{StaticResource GlassCardStyle}" Visibility="{Binding IsBasicVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource MetaBasicInfo}" FontSize="12.5" FontWeight="Bold" Foreground="#D27BFF" Margin="0,0,0,8"/>
+                            <TextBlock Text="{DynamicResource MetaTitle}" Foreground="#8E9AA8" FontSize="10.5"/>
+                            <TextBox Text="{Binding Current.Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                            <TextBlock Text="{DynamicResource MetaArtist}" Foreground="#8E9AA8" FontSize="10.5"/>
+                            <TextBox Text="{Binding Current.Artist, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                            <TextBlock Text="{DynamicResource MetaAlbum}" Foreground="#8E9AA8" FontSize="10.5"/>
+                            <TextBox Text="{Binding Current.Album, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+
+                            <Grid Margin="0,4,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="1*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,6,0">
+                                    <TextBlock Text="{DynamicResource MetaAlbumArtist}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding Current.AlbumArtist, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                    <TextBlock Text="{DynamicResource MetaGenre}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <ComboBox Foreground="Black" IsEditable="True" ItemsSource="{Binding Current.SuggestedGenres}" Text="{Binding Current.Genre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ComboBoxFieldStyle}" Height="31" Padding="8,4"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="1*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,6,0">
+                                    <TextBlock Text="{DynamicResource MetaTrackNum}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding Current.TrackNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="6,0,6,0">
+                                    <TextBlock Text="{DynamicResource MetaTrackTotal}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding Current.TotalTracks, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Margin="6,0,6,0">
+                                    <TextBlock Text="{DynamicResource MetaDiscNum}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding Current.DiscNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="3" Margin="6,0,0,0">
+                                    <TextBlock Text="{DynamicResource MetaDiscTotal}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding Current.TotalDiscs, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="1*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,6,0">
+                                    <TextBlock Text="{DynamicResource MetaYear}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding Current.YearText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                                    <TextBlock Text="{Binding Current.YearValidationMessage}" Foreground="#FF5D8F" FontSize="10" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                    <TextBlock Text="{DynamicResource MetaComment}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding Current.Comment, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" Height="74" VerticalScrollBarVisibility="Auto" Style="{StaticResource FieldBoxStyle}"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource GlassCardStyle}" Visibility="{Binding IsAdvancedVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource MetaAdvancedInfo}" FontSize="12.5" FontWeight="Bold" Foreground="#D27BFF" Margin="0,0,0,8"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="1*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,6,0">
+                                    <TextBlock Text="{DynamicResource MetaComposer}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding Current.Composer, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                                    <TextBlock Text="{DynamicResource MetaPublisher}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding Current.Publisher, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                                    <TextBlock Text="{DynamicResource MetaCopyright}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding Current.Copyright, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                                    <TextBlock Text="{DynamicResource MetaLyrics}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding Current.Lyrics, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" Height="82" Style="{StaticResource FieldBoxStyle}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                    <TextBlock Text="{DynamicResource MetaConductor}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding Current.Conductor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                                    <TextBlock Text="{DynamicResource MetaGrouping}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding Current.Grouping, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                                    <TextBlock Text="{DynamicResource MetaEncodedBy}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding Current.EncodedBy, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                                    <TextBlock Text="{DynamicResource MetaLanguage}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding Current.Language, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="1*"/>
+                                            <ColumnDefinition Width="1*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,6,0">
+                                            <TextBlock Text="{DynamicResource MetaAlbumSort}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                            <TextBox Text="{Binding Current.AlbumSort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                            <TextBlock Text="{DynamicResource MetaArtistSort}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                            <TextBox Text="{Binding Current.ArtistSort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <TextBlock Text="{DynamicResource MetaTitleSort}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding Current.TitleSort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                                    <TextBlock Text="{DynamicResource MetaMood}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding Current.Mood, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource GlassCardStyle}" Visibility="{Binding IsCoverVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource MetaCover}" FontSize="12.5" FontWeight="Bold" Foreground="#D27BFF" Margin="0,0,0,8"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="1*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Height="220" Background="#171C27" BorderBrush="#34415A" BorderThickness="1" CornerRadius="10" Padding="10" Margin="0,0,8,0">
+                                    <Grid>
+                                        <Image Source="{Binding CoverPreviewSource}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                        <TextBlock Text="{Binding CoverPreviewInfo}" Foreground="#8E9AA8" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="{DynamicResource MetaCoverType}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <ComboBox Foreground="Black" Text="{Binding SelectedCoverType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEditable="True" Style="{StaticResource ComboBoxFieldStyle}" Height="31" Padding="8,4">
+                                        <ComboBoxItem Content="{DynamicResource MetaCoverFront}"/>
+                                        <ComboBoxItem Content="{DynamicResource MetaCoverBack}"/>
+                                        <ComboBoxItem Content="{DynamicResource MetaCoverArtist}"/>
+                                        <ComboBoxItem Content="{DynamicResource MetaCoverMedia}"/>
+                                        <ComboBoxItem Content="{DynamicResource MetaCoverLeaflet}"/>
+                                        <ComboBoxItem Content="{DynamicResource MetaCoverBand}"/>
+                                        <ComboBoxItem Content="{DynamicResource MetaCoverComposer}"/>
+                                        <ComboBoxItem Content="{DynamicResource MetaCoverConductor}"/>
+                                        <ComboBoxItem Content="{DynamicResource MetaCoverIllustration}"/>
+                                        <ComboBoxItem Content="{DynamicResource MetaCoverOther}"/>
+                                    </ComboBox>
+                                    <TextBlock Text="{DynamicResource MetaCoverPath}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding Current.CoverPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FlowDirection="LeftToRight" TextAlignment="Left" Style="{StaticResource FieldBoxStyle}" />
+                                    <TextBlock Text="{DynamicResource MetaCoverStatus}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBlock Text="{Binding Current.CoverStatus}" Foreground="#B255FA" FontSize="11" Margin="0,0,0,8"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="{DynamicResource MetaCoverAdd}" Command="{Binding AddCoverCommand}" Style="{StaticResource SmallActionButtonStyle}"/>
+                                        <Button Content="{DynamicResource MetaCoverReplace}" Command="{Binding ReplaceCoverCommand}" Style="{StaticResource SmallActionButtonStyle}"/>
+                                        <Button Content="{DynamicResource MetaCoverRemove}" Command="{Binding RemoveCoverCommand}" Style="{StaticResource SmallActionButtonStyle}"/>
+                                        <Button Content="{DynamicResource MetaCoverExtract}" Command="{Binding ExtractCoverCommand}" Style="{StaticResource SmallActionButtonStyle}"/>
+                                        <Button Content="{DynamicResource MetaCoverCopy}" Command="{Binding CopyCoverCommand}" Style="{StaticResource SmallActionButtonStyle}"/>
+                                        <Button Content="{DynamicResource MetaCoverPaste}" Command="{Binding PasteCoverCommand}" Style="{StaticResource SmallActionButtonStyle}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource GlassCardStyle}" Visibility="{Binding IsBatchVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource MetaBatchEdit}" FontSize="12.5" FontWeight="Bold" Foreground="#D27BFF" Margin="0,0,0,8"/>
+                            <CheckBox Content="{DynamicResource MetaApplyToSel}" IsChecked="{Binding ApplyToAllSelected}" Foreground="#FFFFFF" FontSize="11" Margin="0,0,0,8"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="1*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,6,0">
+                                    <TextBlock Text="{DynamicResource MetaSearch}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                                    <TextBlock Text="{DynamicResource MetaNameTemplate}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding RenameTemplate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                    <TextBlock Text="{DynamicResource MetaInfoLabel}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <Border Background="#171C27" BorderBrush="#34415A" BorderThickness="1" CornerRadius="8" Padding="10" Height="112">
+                                        <TextBlock Text="{DynamicResource MetaBatchEditDesc}" TextWrapping="Wrap" Foreground="#B255FA"/>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource GlassCardStyle}" Visibility="{Binding IsTechnicalVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource MetaTechInfo}" FontSize="12.5" FontWeight="Bold" Foreground="#D27BFF" Margin="0,0,0,8"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="1*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,6,0">
+                                    <TextBlock Text="{DynamicResource CommonFileLabel}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBlock Text="{Binding SelectedFile.FileName}" Foreground="#FFFFFF" Margin="0,0,0,6" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{DynamicResource MetaExtension}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBlock Text="{Binding SelectedFile.Extension}" Foreground="#FFFFFF" Margin="0,0,0,6"/>
+                                    <TextBlock Text="{DynamicResource CommonSizeLabel}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBlock Text="{Binding SelectedFile.Size}" Foreground="#FFFFFF" Margin="0,0,0,6"/>
+                                    <TextBlock Text="{DynamicResource CommonDurationLabel}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBlock Text="{Binding SelectedFile.Duration}" Foreground="#FFFFFF" Margin="0,0,0,6"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                    <TextBlock Text="{DynamicResource MetaCodec}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBlock Text="{Binding SelectedFile.Codec}" Foreground="#FFFFFF" Margin="0,0,0,6"/>
+                                    <TextBlock Text="{DynamicResource MetaBitrate}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBlock Text="{Binding SelectedFile.Bitrate}" Foreground="#FFFFFF" Margin="0,0,0,6"/>
+                                    <TextBlock Text="{DynamicResource MetaSampleRate}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBlock Text="{Binding SelectedFile.SampleRate}" Foreground="#FFFFFF" Margin="0,0,0,6"/>
+                                    <TextBlock Text="{DynamicResource MetaChannels}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBlock Text="{Binding SelectedFile.Channels}" Foreground="#FFFFFF" Margin="0,0,0,6"/>
+                                    <TextBlock Text="{DynamicResource MetaEncoder}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBlock Text="{Binding SelectedFile.Encoder}" Foreground="#FFFFFF" Margin="0,0,0,6" TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Margin="6,0,0,0">
+                                    <TextBlock Text="{DynamicResource MetaMetadataVersion}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBlock Text="{Binding SelectedFile.MetadataVersion}" Foreground="#FFFFFF" Margin="0,0,0,6"/>
+                                    <TextBlock Text="{DynamicResource MetaCover}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBlock Text="{Binding SelectedFile.HasCover}" Foreground="#FFFFFF" Margin="0,0,0,6"/>
+                                    <TextBlock Text="{DynamicResource MetaLyrics}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBlock Text="{Binding SelectedFile.HasLyrics}" Foreground="#FFFFFF" Margin="0,0,0,6"/>
+                                    <TextBlock Text="{DynamicResource MetaChapters}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBlock Text="{Binding SelectedFile.HasChapters}" Foreground="#FFFFFF" Margin="0,0,0,6"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource GlassCardStyle}" Visibility="{Binding IsRecognitionVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource MetaRecognition}" FontSize="12.5" FontWeight="Bold" Foreground="#D27BFF" Margin="0,0,0,6"/>
+                            <TextBlock Text="{DynamicResource MetaRecognitionDescription}" Foreground="#8E9AA8" FontSize="10.5" TextWrapping="Wrap" Margin="0,0,0,8"/>
+
+                            <Border Background="#171C27" BorderBrush="#34415A" BorderThickness="1" CornerRadius="8" Padding="9" Margin="0,0,0,8">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Row="0" Grid.Column="0">
+                                        <TextBlock Text="{DynamicResource MetaRecognitionLocalTitle}" Foreground="#FFFFFF" FontWeight="SemiBold" FontSize="11.5"/>
+                                        <TextBlock Text="{DynamicResource MetaRecognitionLocalHint}" Foreground="#8E9AA8" FontSize="10" TextWrapping="Wrap" Margin="0,2,10,0"/>
+                                    </StackPanel>
+                                    <Button Grid.Row="0" Grid.Column="1" Content="{DynamicResource MetaRecognitionAnalyze}" Command="{Binding RecognizeMetadataCommand}" Style="{StaticResource SmallActionButtonStyle}" Margin="0" VerticalAlignment="Center"/>
+
+                                    <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="0,8,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="{DynamicResource MetaRecognitionOnlineTitle}" Foreground="#FFFFFF" FontWeight="SemiBold" FontSize="11.5"/>
+                                            <TextBlock Text="{DynamicResource MetaRecognitionOnlineHint}" Foreground="#8E9AA8" FontSize="10" TextWrapping="Wrap" Margin="0,2,10,0"/>
+                                        </StackPanel>
+                                        <CheckBox Grid.Column="1" IsChecked="{Binding OnlineRecognitionEnabled}" VerticalAlignment="Center" ToolTip="{DynamicResource MetaRecognitionOnlineHint}"/>
+                                    </Grid>
+                                </Grid>
+                            </Border>
+
+                            <Border Background="#101722" BorderBrush="#2A5064" BorderThickness="1" CornerRadius="6" Padding="8,5" Margin="0,0,0,8">
+                                <TextBlock Text="{Binding RecognitionCapabilityStatus}" Foreground="#6EDFF2" FontSize="9.8" TextWrapping="Wrap"/>
+                            </Border>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="1*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,6,0">
+                                    <TextBlock Text="{DynamicResource MetaTitle}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding RecognitionTitle}" IsReadOnly="True" Style="{StaticResource FieldBoxStyle}"/>
+                                    <TextBlock Text="{DynamicResource MetaArtist}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding RecognitionArtist}" IsReadOnly="True" Style="{StaticResource FieldBoxStyle}"/>
+                                    <TextBlock Text="{DynamicResource MetaAlbum}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding RecognitionAlbum}" IsReadOnly="True" Style="{StaticResource FieldBoxStyle}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                    <TextBlock Text="{DynamicResource MetaRecognitionSource}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding RecognitionSource}" IsReadOnly="True" Style="{StaticResource FieldBoxStyle}"/>
+                                    <TextBlock Text="{DynamicResource MetaRecognitionConfidence}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <TextBox Text="{Binding RecognitionConfidence}" IsReadOnly="True" Style="{StaticResource FieldBoxStyle}" FlowDirection="LeftToRight" TextAlignment="Left"/>
+                                    <TextBlock Text="{DynamicResource MetaRecognitionStatus}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                    <Border Background="#121620" BorderBrush="#34415A" BorderThickness="1" CornerRadius="6" Padding="8" MinHeight="64">
+                                        <TextBlock Text="{Binding RecognitionStatus}" Foreground="#C9D3E1" FontSize="10.5" TextWrapping="Wrap"/>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+
+                            <WrapPanel Margin="0,8,0,0">
+                                <Button Content="{DynamicResource MetaRecognitionApplyCurrent}" Command="{Binding ApplyRecognitionCommand}" Style="{StaticResource PrimaryActionButtonStyle}"/>
+                                <Button Content="{DynamicResource MetaRecognitionApplySelected}" Command="{Binding ApplyRecognitionToSelectedCommand}" Style="{StaticResource SmallActionButtonStyle}"/>
+                            </WrapPanel>
+                            <TextBlock Text="{DynamicResource MetaRecognitionPrivacyNote}" Foreground="#6EDFF2" FontSize="9.8" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource GlassCardStyle}" Visibility="{Binding IsRenameVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource MetaRename}" FontSize="12.5" FontWeight="Bold" Foreground="#D27BFF" Margin="0,0,0,8"/>
+                            <TextBlock Text="{DynamicResource MetaNameTemplate}" Foreground="#8E9AA8" FontSize="10.5"/>
+                            <TextBox Text="{Binding RenameTemplate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                            <TextBlock Text="{DynamicResource MetaPreview}" Foreground="#8E9AA8" FontSize="10.5"/>
+                            <Border Background="#171C27" BorderBrush="#34415A" BorderThickness="1" CornerRadius="8" Padding="10" Height="88">
+                                <TextBlock Text="{Binding RenamePreview}" TextWrapping="Wrap" Foreground="#B255FA"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                    </Grid>
+                </ScrollViewer>
+            </Grid>
+
+            <Grid Grid.Column="2">
+                <Border Style="{StaticResource GlassCardStyle}" Margin="0,0,0,8">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource MetaCoverPreview}" FontSize="12.5" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,8"/>
+                        <Border Height="236" Background="#171C27" BorderBrush="#34415A" BorderThickness="1" CornerRadius="10" Padding="10">
+                            <Grid>
+                                <Image Source="{Binding CoverPreviewSource}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="{DynamicResource MetaNoCover}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#8E9AA8" FontSize="13"/>
+                            </Grid>
+                        </Border>
+                        <TextBlock Text="{Binding CoverPreviewInfo}" TextWrapping="Wrap" Foreground="#8E9AA8" FontSize="10.5" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource GlassCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource MetaCoverOptions}" FontSize="12.5" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,8"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*"/>
+                                <ColumnDefinition Width="1*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,6,0">
+                                <TextBlock Text="{DynamicResource MetaCoverType}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                <ComboBox Foreground="Black" Text="{Binding SelectedCoverType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEditable="True" Style="{StaticResource ComboBoxFieldStyle}" Height="31" Padding="8,4"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                <TextBlock Text="{DynamicResource CommonOutputFolder}" Foreground="#8E9AA8" FontSize="10.5"/>
+                                <ComboBox Foreground="Black" SelectedValue="{Binding SaveFolderMode, Mode=TwoWay}" SelectedValuePath="Tag" Height="31" Padding="8,4" Style="{StaticResource ComboBoxFieldStyle}">
+                                    <ComboBoxItem Tag="Insight" Content="{DynamicResource CommonDefaultFolder}"/>
+                                    <ComboBoxItem Tag="Source" Content="{DynamicResource CommonSameSourceFolder}"/>
+                                    <ComboBoxItem Tag="SubFolder" Content="{DynamicResource CommonTaskSubfolder}"/>
+                                    <ComboBoxItem Tag="Custom" Content="{DynamicResource CommonChooseFolder}"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Text="{DynamicResource CommonFileName}" Foreground="#8E9AA8" FontSize="10.5"/>
+                        <TextBox Text="{Binding OutputFileName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBoxStyle}"/>
+                        <TextBlock Text="{DynamicResource CommonOutputFolder}" Foreground="#8E9AA8" FontSize="10.5"/>
+                        <TextBlock Text="{Binding ResolvedSaveFolderFormatted}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTip="{Binding ResolvedSaveFolder}" FlowDirection="LeftToRight" TextAlignment="Left" Foreground="#00F2FE" Margin="0,0,0,8"/>
+                        <CheckBox Content="{DynamicResource CommonOpenAfterSave}" IsChecked="{Binding OpenFolderAfterSave}" Foreground="#FFFFFF" FontSize="11" Margin="0,0,0,8"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <Border Grid.Row="2" Background="#11151E" BorderBrush="#222736" BorderThickness="1,1,1,0" CornerRadius="10,10,0,0" Padding="12,10" Margin="0,8,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Row 0: Output Settings, Full Width Path Display, Filename -->
+                <Grid Grid.Row="0" Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="220"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="230"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,12,0">
+                        <TextBlock Text="{DynamicResource CommonSaveSettings}" Foreground="#8E9AA8" FontSize="10.5"/>
+                        <ComboBox Foreground="Black" SelectedValue="{Binding SaveFolderMode, Mode=TwoWay}" SelectedValuePath="Tag" Height="30" Padding="8,4" Margin="0,4,0,0" Style="{StaticResource ComboBoxFieldStyle}">
+                            <ComboBoxItem Tag="Insight" Content="{DynamicResource CommonDefaultFolder}"/>
+                            <ComboBoxItem Tag="Source" Content="{DynamicResource CommonSameSourceFolder}"/>
+                            <ComboBoxItem Tag="SubFolder" Content="{DynamicResource CommonTaskSubfolder}"/>
+                            <ComboBoxItem Tag="Custom" Content="{DynamicResource CommonChooseFolder}"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                        <TextBlock Text="{DynamicResource CommonOutputFolder}" Foreground="#8E9AA8" FontSize="10.5"/>
+                        <Border Background="#0C1B2A" BorderBrush="#1C2D42" BorderThickness="1" CornerRadius="4" Height="30" Padding="8,0" Margin="0,4,0,0" FlowDirection="LeftToRight">
+                            <TextBlock Text="{Binding ResolvedSaveFolderFormatted, Mode=OneWay}" ToolTip="{Binding ResolvedSaveFolder}" Foreground="#00F2FE" FontSize="10.5" VerticalAlignment="Center" TextAlignment="Left" TextTrimming="CharacterEllipsis"/>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="{DynamicResource CommonFileName}" Foreground="#8E9AA8" FontSize="10.5"/>
+                        <TextBox Text="{Binding OutputFileName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Height="30" FlowDirection="LeftToRight" TextAlignment="Left" Style="{StaticResource FieldBoxStyle}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Row 1: Checkbox & Action Buttons -->
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <CheckBox Content="{DynamicResource CommonOpenAfterSave}" IsChecked="{Binding OpenFolderAfterSave}" Foreground="#FFFFFF" FontSize="11" VerticalAlignment="Center"/>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="{DynamicResource OpenFolderBtnText}" Command="{Binding OpenFolderCommand}" Style="{StaticResource SmallActionButtonStyle}" Height="32" Padding="12,0" Margin="0,0,6,0"/>
+                        <Button Content="{DynamicResource CommonReset}" Command="{Binding ResetCommand}" Style="{StaticResource SmallActionButtonStyle}" Height="32" Padding="12,0" Margin="0,0,6,0"/>
+                        <Button Content="{DynamicResource CommonCancel}" Command="{Binding CancelCommand}" Style="{StaticResource SmallActionButtonStyle}" Height="32" Padding="12,0" Margin="0,0,6,0"/>
+                        <Button Content="{DynamicResource CommonSave}" Command="{Binding SaveCommand}" Style="{StaticResource PrimaryActionButtonStyle}" Height="32" Padding="20,0" FontWeight="Bold"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
+
+
+
+

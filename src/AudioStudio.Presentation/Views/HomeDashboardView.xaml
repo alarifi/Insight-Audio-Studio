@@ -1,0 +1,114 @@
+﻿<UserControl x:Class="AudioStudio.Presentation.Views.HomeDashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:controls="clr-namespace:AudioStudio.Presentation.Controls"
+             mc:Ignorable="d"
+             d:DesignHeight="560" d:DesignWidth="980">
+    <!-- Zero Scrolling / All 9 Cards visible directly -->
+    <Grid Margin="10,6,10,8" FlowDirection="{DynamicResource AppFlowDirection}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+
+
+        <!-- 3x3 dashboard grid. Cards are deliberately taller while row gaps stay compact,
+             so all nine tools remain visible without a page-level scrollbar. -->
+        <Grid Grid.Row="1"
+              VerticalAlignment="Center"
+              HorizontalAlignment="Stretch">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            <!-- Controlled vertical rhythm: 154px cards with 54px row gaps.
+                 This trims the previous visual gap by about 10–15% while still fitting MinHeight=640. -->
+            <Grid.RowDefinitions>
+                <RowDefinition Height="154"/>
+                <RowDefinition Height="54"/>
+                <RowDefinition Height="154"/>
+                <RowDefinition Height="54"/>
+                <RowDefinition Height="154"/>
+            </Grid.RowDefinitions>
+
+            <!-- Row 1 -->
+            <!-- 1. فصل الصوت بالذكاء الاصطناعي -->
+            <controls:ToolCard Grid.Row="0" Grid.Column="0" Margin="6,0" VerticalAlignment="Center" HorizontalAlignment="Center"
+                               Title="{DynamicResource CardTitle1}"
+                               Icon="pack://application:,,,/AudioStudio.Presentation;component/Assets/icons/PNG_96/ai_vocal_separation.png"
+                               Description="{DynamicResource CardDesc1}"
+                               AccentColor="#00F2FE"
+                               Command="{Binding OpenToolCommand}" CommandParameter="Dashboard"/>
+
+            <!-- 2. إصلاح ملفات الصوت -->
+            <controls:ToolCard Grid.Row="0" Grid.Column="1" Margin="6,0" VerticalAlignment="Center" HorizontalAlignment="Center"
+                               Title="{DynamicResource CardTitle2}"
+                               Icon="pack://application:,,,/AudioStudio.Presentation;component/Assets/icons/PNG_96/audio_file_repair.png"
+                               Description="{DynamicResource CardDesc2}"
+                               AccentColor="#8338EC"
+                               Command="{Binding OpenToolCommand}" CommandParameter="AudioRepair"/>
+
+            <!-- 3. تحسين الصوت -->
+            <controls:ToolCard Grid.Row="0" Grid.Column="2" Margin="6,0" VerticalAlignment="Center" HorizontalAlignment="Center"
+                               Title="{DynamicResource CardTitle3}"
+                               Icon="pack://application:,,,/AudioStudio.Presentation;component/Assets/icons/PNG_96/speaker_audio_enhance.png"
+                               Description="{DynamicResource CardDesc3}"
+                               AccentColor="#00E676"
+                               Command="{Binding OpenToolCommand}" CommandParameter="Enhancement"/>
+
+            <!-- Row 2 -->
+            <!-- 4. المؤثرات الصوتية -->
+            <controls:ToolCard Grid.Row="2" Grid.Column="0" Margin="6,0" VerticalAlignment="Center" HorizontalAlignment="Center"
+                               Title="{DynamicResource CardTitle4}"
+                               Icon="pack://application:,,,/AudioStudio.Presentation;component/Assets/icons/PNG_96/spatial_effects.png"
+                               Description="{DynamicResource CardDesc4}"
+                               AccentColor="#D946EF"
+                               Command="{Binding OpenToolCommand}" CommandParameter="SpatialAudio"/>
+
+            <!-- 5. قص الصوت -->
+            <controls:ToolCard Grid.Row="2" Grid.Column="1" Margin="6,0" VerticalAlignment="Center" HorizontalAlignment="Center"
+                               Title="{DynamicResource CardTitle5}"
+                               Icon="pack://application:,,,/AudioStudio.Presentation;component/Assets/icons/PNG_96/audio_trimmer.png"
+                               Description="{DynamicResource CardDesc5}"
+                               AccentColor="#FF9100"
+                               Command="{Binding OpenToolCommand}" CommandParameter="Trim"/>
+
+            <!-- 6. دمج الملفات الصوتية -->
+            <controls:ToolCard Grid.Row="2" Grid.Column="2" Margin="6,0" VerticalAlignment="Center" HorizontalAlignment="Center"
+                               Title="{DynamicResource CardTitle6}"
+                               Icon="pack://application:,,,/AudioStudio.Presentation;component/Assets/icons/PNG_96/audio_merger.png"
+                               Description="{DynamicResource CardDesc6}"
+                               AccentColor="#00C8FF"
+                               Command="{Binding OpenToolCommand}" CommandParameter="Merge"/>
+
+            <!-- Row 3 -->
+            <!-- 7. تحويل وضغط الصوت -->
+            <controls:ToolCard Grid.Row="4" Grid.Column="0" Margin="6,0" VerticalAlignment="Center" HorizontalAlignment="Center"
+                               Title="{DynamicResource CardTitle7}"
+                               Icon="pack://application:,,,/AudioStudio.Presentation;component/Assets/icons/PNG_96/audio_convert_sync.png"
+                               Description="{DynamicResource CardDesc7}"
+                               AccentColor="#FFD700"
+                               Command="{Binding OpenToolCommand}" CommandParameter="Converter"/>
+
+            <!-- 8. غلاف الصوت والمرئيات -->
+            <controls:ToolCard Grid.Row="4" Grid.Column="1" Margin="6,0" VerticalAlignment="Center" HorizontalAlignment="Center"
+                               Title="{DynamicResource CardTitle8}"
+                               Icon="pack://application:,,,/AudioStudio.Presentation;component/Assets/icons/PNG_96/cover_art_visuals.png"
+                               Description="{DynamicResource CardDesc8}"
+                               AccentColor="#FF4081"
+                               Command="{Binding OpenToolCommand}" CommandParameter="CoverArt"/>
+
+            <!-- 9. محرر معلومات الصوت -->
+            <controls:ToolCard Grid.Row="4" Grid.Column="2" Margin="6,0" VerticalAlignment="Center" HorizontalAlignment="Center"
+                               Title="{DynamicResource CardTitle9}"
+                               Icon="pack://application:,,,/AudioStudio.Presentation;component/Assets/icons/PNG_96/metadata_editor.png"
+                               Description="{DynamicResource CardDesc9}"
+                               AccentColor="#00E5FF"
+                               Command="{Binding OpenToolCommand}" CommandParameter="Metadata"/>
+        </Grid>
+    </Grid>
+</UserControl>

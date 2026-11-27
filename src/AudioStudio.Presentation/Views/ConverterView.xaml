@@ -1,0 +1,277 @@
+<UserControl x:Class="AudioStudio.Presentation.Views.ConverterView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:controls="clr-namespace:AudioStudio.Presentation.Controls"
+             mc:Ignorable="d"
+             d:DesignHeight="700"
+             d:DesignWidth="920"
+             Foreground="#E2E8F0">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+
+    <Grid Margin="10,4,10,6" FlowDirection="{DynamicResource AppFlowDirection}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Shared compact page header. -->
+        <Border Grid.Row="0" Margin="0,0,0,6" Padding="12,6"
+                Background="#13161F" BorderBrush="#222736" BorderThickness="1" CornerRadius="8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Width="36" Height="36" CornerRadius="8"
+                        Background="#2A2208" BorderBrush="#FFD700" BorderThickness="1" Margin="0,0,12,0">
+                    <TextBlock Text="&#xE895;" Style="{StaticResource FlatPageIconStyle}" Foreground="#FFD54A"/>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource ConverterTitle}" FontSize="16" FontWeight="Bold" Foreground="#FFFFFF"/>
+                    <TextBlock Text="{DynamicResource ConverterPageSubtitle}" FontSize="11.5" Foreground="#8E9AA8" Margin="0,1,0,0"/>
+                </StackPanel>
+                <Border Grid.Column="2" MinWidth="58" Background="#142824" BorderBrush="#00E676"
+                        BorderThickness="1" CornerRadius="8" Padding="10,3" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding StatusText}" FontSize="11" FontWeight="SemiBold" Foreground="#00E676"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- The same primary-workspace / compact-control-rail layout used by Audio Enhancement. -->
+        <Grid Grid.Row="1" Margin="0,0,0,6" ClipToBounds="True">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.3*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Primary file workspace. -->
+            <Grid Grid.Column="0" Margin="0,0,5,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <controls:DropZoneControl Grid.Row="0"
+                                          x:Name="FileDropZone"
+                                          Height="160"
+                                          IsCompact="True"
+                                          AllowMultipleFiles="True"
+                                          FilesSelected="FileDropZone_FilesSelected"
+                                          Margin="0,0,0,7"/>
+
+                <Border Grid.Row="1" Background="#121620" BorderBrush="#242B3E"
+                        BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,7">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid Margin="0,0,0,6">
+                            <TextBlock Text="{DynamicResource ConverterSelectedFilesTitle}" FontSize="12.5"
+                                       FontWeight="Bold" Foreground="#FFFFFF" VerticalAlignment="Center"/>
+                            <Button Content="{DynamicResource ConverterClearAllBtn}"
+                                    Command="{Binding ClearSelectionCommand}" Click="ClearSelection_Click"
+                                    Style="{StaticResource SecondaryButtonStyle}" Height="23" Padding="8,0"
+                                    FontSize="10" HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <Border Grid.Row="1" Background="#181F2E" BorderBrush="#2C3752" BorderThickness="1"
+                                CornerRadius="6" Padding="8,6"
+                                Visibility="{Binding HasSelectedFile, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE8D6;" Style="{StaticResource FlatInlineIconStyle}"
+                                           Foreground="#FFD54A" Margin="0,0,7,0"/>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding SelectedFileName}" FontSize="11.5" FontWeight="Bold"
+                                               Foreground="#00F2FE" FlowDirection="LeftToRight" TextAlignment="Left"
+                                               TextTrimming="CharacterEllipsis" ToolTip="{Binding SelectedFileName}"/>
+                                    <TextBlock Text="{Binding SelectedFileFormat}" FontSize="9.5" FontWeight="Bold"
+                                               Foreground="#00E676" FlowDirection="LeftToRight" TextAlignment="Left"/>
+                                </StackPanel>
+                                <TextBlock Grid.Column="2" Text="{Binding SelectedFileSize}" FontSize="10.5"
+                                           Foreground="#A0AEC0" VerticalAlignment="Center" FlowDirection="LeftToRight" Margin="8,0,0,0"/>
+                            </Grid>
+                        </Border>
+
+                        <TextBlock Grid.Row="1" Text="{DynamicResource CommonNoFileSelected}" FontSize="11"
+                                   Foreground="#64748B" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,8">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding HasSelectedFile}" Value="False">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="2" Background="#121620" BorderBrush="#242B3E"
+                        BorderThickness="1" CornerRadius="8" Padding="10,8">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource CommonOutputFolder}" FontSize="12.5"
+                                   FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,6"/>
+                        <ComboBox SelectedIndex="{Binding OutputFolderMode}" Height="28" Padding="7,3" Margin="0,0,0,6">
+                            <ComboBoxItem Content="{DynamicResource CommonDefaultFolder}"/>
+                            <ComboBoxItem Content="{DynamicResource CommonSameSourceFolder}"/>
+                            <ComboBoxItem Content="{DynamicResource CommonConvertedSubfolder}"/>
+                            <ComboBoxItem Content="{DynamicResource CommonChooseFolder}"/>
+                        </ComboBox>
+                        <Border Background="#0C1B2A" BorderBrush="#1C2D42" BorderThickness="1" CornerRadius="4" Padding="8,4" Margin="0,0,0,6" FlowDirection="LeftToRight">
+                            <TextBlock Text="{Binding OutputDirectoryPathFormatted}" FontSize="10" Foreground="#00F2FE"
+                                       VerticalAlignment="Center" TextAlignment="Left" TextTrimming="CharacterEllipsis"
+                                       ToolTip="{Binding OutputDirectoryPath}"/>
+                        </Border>
+                        <Button Content="{DynamicResource OpenFolderBtn}"
+                                Command="{Binding OpenOutputCommand}" Style="{StaticResource SecondaryButtonStyle}"
+                                Height="26" Padding="12,0" FontSize="10" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Compact settings rail. -->
+            <Grid Grid.Column="1" Margin="5,0,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Background="#121620" BorderBrush="#242B3E"
+                        BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,7">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                            <TextBlock Text="{DynamicResource TargetFormat}" FontSize="11.5" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,4"/>
+                            <ComboBox SelectedValue="{Binding SelectedFormat, Mode=TwoWay}" SelectedValuePath="Content"
+                                      Height="28" Padding="7,3" SelectionChanged="FormatCombo_SelectionChanged">
+                                <ComboBoxItem Content="MP3"/><ComboBoxItem Content="MP4"/>
+                                <ComboBoxItem Content="WAV"/><ComboBoxItem Content="FLAC"/>
+                                <ComboBoxItem Content="AAC"/><ComboBoxItem Content="OGG"/>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                            <TextBlock Text="{DynamicResource ConverterQualityTitle}" FontSize="11.5" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,4"/>
+                            <ComboBox Height="28" Padding="7,3" SelectedIndex="2" SelectionChanged="BitrateCombo_SelectionChanged">
+                                <ComboBoxItem Content="{DynamicResource QualityUltra320}" Tag="320"/>
+                                <ComboBoxItem Content="{DynamicResource QualityHigh256}" Tag="256"/>
+                                <ComboBoxItem Content="{DynamicResource QualityStandard192}" Tag="192"/>
+                                <ComboBoxItem Content="{DynamicResource QualityCompact128}" Tag="128"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="1" Background="#121620" BorderBrush="#242B3E"
+                        BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,7">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource ConverterSmartTitle}" FontSize="12"
+                                   FontWeight="Bold" Foreground="#00F2FE" Margin="0,0,0,5"/>
+                        <CheckBox Style="{StaticResource DarkCheckBoxStyle}" Content="{DynamicResource ConverterSmartQCheck}" IsChecked="{Binding PreserveQuality}" Margin="0,2"/>
+                        <CheckBox Style="{StaticResource DarkCheckBoxStyle}" Content="{DynamicResource ConverterSmartSCheck}" IsChecked="{Binding RemoveSilence}" Margin="0,2"/>
+                        <CheckBox Style="{StaticResource DarkCheckBoxStyle}" Content="{DynamicResource ConverterSmartNCheck}" IsChecked="{Binding NormalizeAudio}" Margin="0,2"/>
+                        <CheckBox Style="{StaticResource DarkCheckBoxStyle}" Content="{DynamicResource ConverterSmartVCheck}" IsChecked="{Binding AutoOptimizeVolume}" Margin="0,2"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Cover Art Extraction Section -->
+                <Border Grid.Row="2" Background="#1A1828" BorderBrush="#8338EC"
+                        BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,7">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource ExtractCoverFromVideo}" FontSize="12"
+                                   FontWeight="Bold" Foreground="#8338EC" Margin="0,0,0,5"/>
+                        <CheckBox Style="{StaticResource DarkCheckBoxStyle}" Content="{DynamicResource ExtractVideoFrameForMP3}" IsChecked="{Binding ExtractCoverArtFromVideo}" Margin="0,2"/>
+                        
+                        <Grid Margin="0,6,0,0" Visibility="{Binding ExtractCoverArtFromVideo, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{DynamicResource SnapshotTime}" FontSize="11" Foreground="#E2E8F0" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBox Grid.Column="1" Text="{Binding CoverArtTimestamp}" Background="#0D1117" Foreground="#FFFFFF" BorderBrush="#242B3E" Padding="4,2" Height="24" FlowDirection="LeftToRight" TextAlignment="Center"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="3" Background="#121620" BorderBrush="#00E676"
+                        BorderThickness="1" CornerRadius="8" Padding="10,7" Margin="0,0,0,7">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource ConverterResultTitle}" FontSize="12"
+                                   FontWeight="Bold" Foreground="#00E676" Margin="0,0,0,4"/>
+                        <UniformGrid Columns="3" Rows="1">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock Text="{DynamicResource ConverterSizeBefore}" FontSize="9.5" Foreground="#8E9AA8"/>
+                                <TextBlock Text="{Binding SelectedFileSize}" FontSize="11.5" FontWeight="Bold" Foreground="#FFFFFF" HorizontalAlignment="Center" FlowDirection="LeftToRight"/>
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock Text="{DynamicResource ConverterSizeAfter}" FontSize="9.5" Foreground="#8E9AA8"/>
+                                <TextBlock Text="{Binding EstimatedSizeAfterText}" FontSize="11.5" FontWeight="Bold" Foreground="#00F2FE" HorizontalAlignment="Center" FlowDirection="LeftToRight"/>
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock Text="{DynamicResource ConverterSavings}" FontSize="9.5" Foreground="#8E9AA8"/>
+                                <TextBlock Text="{Binding EstimatedSavingsText}" FontSize="11.5" FontWeight="Bold" Foreground="#00E676" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+
+                <Button Grid.Row="4" Command="{Binding ConvertCommand}"
+                        Style="{StaticResource PagePrimaryActionButtonStyle}"
+                        Height="46" MinHeight="46" Background="#C89A00" BorderBrush="#FFD54A" Foreground="#10141C">
+                    <TextBlock Text="{DynamicResource ConvertBtn}" FontSize="14.5" FontWeight="Bold"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Button>
+            </Grid>
+        </Grid>
+
+        <Border Grid.Row="2" Background="#12151C" BorderBrush="#222736" BorderThickness="1" CornerRadius="6" Padding="10,5">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{DynamicResource CommonLastOperations}" FontSize="11" FontWeight="Bold"
+                           Foreground="#A0AEC0" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <ItemsControl Grid.Column="1" ItemsSource="{Binding OperationsLog}" VerticalAlignment="Center">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,14,0">
+                                <TextBlock Text="✓ " Foreground="#00E676" FontWeight="Bold" FontSize="11"/>
+                                <TextBlock Text="{Binding Message}" Foreground="#E2E8F0" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding Time}" Foreground="#64748B" FontSize="10" Margin="6,0,0,0"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Button Grid.Column="2" Content="{DynamicResource CommonClearLog}" Command="{Binding ClearLogCommand}"
+                        Style="{StaticResource SecondaryButtonStyle}" Height="24" Padding="9,0" FontSize="9.5"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

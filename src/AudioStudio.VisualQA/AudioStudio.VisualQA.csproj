@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AudioStudio.Core\AudioStudio.Core.csproj" />
+    <ProjectReference Include="..\AudioStudio.Infrastructure\AudioStudio.Infrastructure.csproj" />
+    <ProjectReference Include="..\AudioStudio.Presentation\AudioStudio.Presentation.csproj" />
+  </ItemGroup>
+
+</Project>

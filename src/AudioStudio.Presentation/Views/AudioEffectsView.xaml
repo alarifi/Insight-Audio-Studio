@@ -1,0 +1,291 @@
+﻿<UserControl x:Class="AudioStudio.Presentation.Views.AudioEffectsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:controls="clr-namespace:AudioStudio.Presentation.Controls"
+             mc:Ignorable="d"
+             d:DesignHeight="700"
+             d:DesignWidth="920"
+             Foreground="#E2E8F0">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+
+        <Style x:Key="PurpleSliderStyle" TargetType="Slider">
+            <Setter Property="Foreground" Value="#B255FA"/>
+            <Setter Property="Height" Value="22"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid Margin="0,3">
+                            <Track x:Name="PART_Track"
+                                   Maximum="{TemplateBinding Maximum}"
+                                   Minimum="{TemplateBinding Minimum}"
+                                   Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                   IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Background="#B255FA" BorderThickness="0" Focusable="False" IsHitTestVisible="False" Height="4"/>
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Background="#3A475A" BorderThickness="0" Focusable="False" IsHitTestVisible="False" Height="4"/>
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Width="14" Height="14" Background="#B255FA" BorderBrush="#E8C6FF" BorderThickness="1">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7"/>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="MetricLabelStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#8E9AA8"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="MetricValueStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#B255FA"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="10,4,10,6" FlowDirection="{DynamicResource AppFlowDirection}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Margin="0,0,0,6" Padding="12,6" Background="#13161F" BorderBrush="#222736" BorderThickness="1" CornerRadius="8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Width="36" Height="36" CornerRadius="8" Background="#1E112A" BorderBrush="#B255FA" BorderThickness="1" Margin="0,0,12,0">
+                    <TextBlock Text="&#xE7F6;" Style="{StaticResource FlatPageIconStyle}" Foreground="#B255FA"/>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource TabSpatial}" FontSize="16" FontWeight="Bold" Foreground="#FFFFFF"/>
+                    <TextBlock Text="{DynamicResource EffectsCompactSubtitle}" FontSize="11.5" Foreground="#8E9AA8" Margin="0,1,0,0"/>
+                </StackPanel>
+                <Border Grid.Column="2" MinWidth="58" Background="#142824" BorderBrush="#00E676" BorderThickness="1" CornerRadius="8" Padding="10,3" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding StatusText}" FontSize="11" FontWeight="SemiBold" Foreground="#00E676"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="0,0,4,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.3*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- File, metrics, preview and compact effect controls. -->
+                <Grid Grid.Column="0" Margin="0,0,5,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <controls:DropZoneControl Grid.Row="0" x:Name="FileDropZone" IsCompact="True" FileSelected="FileDropZone_FileSelected" Margin="0,0,0,7"/>
+
+                    <Border Grid.Row="1" Background="#121620" BorderBrush="#242B3E" BorderThickness="1" CornerRadius="8" Padding="8,6" Margin="0,0,0,7" Visibility="{Binding HasSelectedFile, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <UniformGrid Columns="3" Rows="2">
+                            <StackPanel Margin="5,2"><TextBlock Text="{DynamicResource CommonFormatLabel}" Style="{StaticResource MetricLabelStyle}"/><TextBlock Text="{Binding FileFormat}" Style="{StaticResource MetricValueStyle}" ToolTip="{Binding FileFormat}"/></StackPanel>
+                            <StackPanel Margin="5,2"><TextBlock Text="{DynamicResource CommonDurationLabel}" Style="{StaticResource MetricLabelStyle}"/><TextBlock Text="{Binding FileDuration}" Style="{StaticResource MetricValueStyle}"/></StackPanel>
+                            <StackPanel Margin="5,2"><TextBlock Text="{DynamicResource CommonSizeLabel}" Style="{StaticResource MetricLabelStyle}"/><TextBlock Text="{Binding FileSize}" Style="{StaticResource MetricValueStyle}"/></StackPanel>
+                            <StackPanel Margin="5,2"><TextBlock Text="{DynamicResource CommonSampleRateLabel}" Style="{StaticResource MetricLabelStyle}"/><TextBlock Text="{Binding SampleRateDisplay}" Style="{StaticResource MetricValueStyle}" FlowDirection="LeftToRight"/></StackPanel>
+                            <StackPanel Margin="5,2"><TextBlock Text="{DynamicResource CommonChannelsLabel}" Style="{StaticResource MetricLabelStyle}"/><TextBlock Text="{Binding ChannelsDisplay}" Style="{StaticResource MetricValueStyle}"/></StackPanel>
+                            <StackPanel Margin="5,2"><TextBlock Text="{DynamicResource CommonBitrateLabel}" Style="{StaticResource MetricLabelStyle}"/><TextBlock Text="{Binding FileBitrate}" Style="{StaticResource MetricValueStyle}" FlowDirection="LeftToRight"/></StackPanel>
+                        </UniformGrid>
+                    </Border>
+
+                    <Border Grid.Row="2" Background="#121620" BorderBrush="#35264A" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,7" Visibility="{Binding HasSelectedFile, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource CommonPreviewWaveform}" FontSize="12" FontWeight="Bold" Foreground="#B255FA" Margin="0,0,0,6"/>
+                            <Border Height="48" Background="#1A1525" CornerRadius="6" BorderBrush="#35264A" BorderThickness="1" ClipToBounds="True">
+                                <Grid>
+                                    <Image x:Name="WaveformImage" Source="{Binding WaveformImagePath}" Stretch="Fill" Opacity="0.82"/>
+                                    <MediaElement x:Name="PreviewPlayer" LoadedBehavior="Manual" UnloadedBehavior="Stop" Visibility="Collapsed"/>
+                                </Grid>
+                            </Border>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,7,0,0">
+                                <Button Click="PlayPreview_Click" Style="{StaticResource MediaControlButtonStyle}"
+                                        Content="{DynamicResource CommonPlay}" Margin="0,0,7,0"/>
+                                <Button Click="PausePreview_Click" Style="{StaticResource MediaControlButtonStyle}"
+                                        Content="{DynamicResource CommonPause}" MinWidth="108" Margin="0,0,7,0"/>
+                                <Button Click="StopPreview_Click" Style="{StaticResource MediaControlButtonStyle}"
+                                        Content="{DynamicResource CommonStop}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="3" Background="#121620" BorderBrush="#242B3E" BorderThickness="1" CornerRadius="8" Padding="10,8" Visibility="{Binding HasSelectedFile, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{DynamicResource EffectsSettingsTitle}" FontSize="12.5" FontWeight="Bold" Foreground="#FFFFFF" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <ComboBox Grid.Column="1" SelectedValue="{Binding SelectedPreset, Mode=TwoWay}" SelectedValuePath="Tag" Height="27" Padding="6,2">
+                                    <ComboBoxItem Content="{DynamicResource EffectsPresetStereoWide}" Tag="Stereo Wide"/>
+                                    <ComboBoxItem Content="3D Audio" Tag="3D Audio"/>
+                                    <ComboBoxItem Content="6D Audio" Tag="6D Audio"/>
+                                    <ComboBoxItem Content="8D Audio" Tag="8D Audio"/>
+                                    <ComboBoxItem Content="16D Experience" Tag="16D Experience"/>
+                                    <ComboBoxItem Content="{DynamicResource EffectsPresetCircular}" Tag="Circular Motion"/>
+                                    <ComboBoxItem Content="{DynamicResource EffectsPresetConcertHall}" Tag="Concert Hall"/>
+                                    <ComboBoxItem Content="{DynamicResource EffectsPresetStudioRoom}" Tag="Studio Room"/>
+                                    <ComboBoxItem Content="{DynamicResource EffectsPresetVocalSpace}" Tag="Vocal Space"/>
+                                    <ComboBoxItem Content="{DynamicResource EffectsPresetBassBoost}" Tag="Bass Boost"/>
+                                    <ComboBoxItem Content="{DynamicResource EffectsPresetEcho}" Tag="Echo"/>
+                                    <ComboBoxItem Content="{DynamicResource EffectsPresetReverb}" Tag="Reverb"/>
+                                    <ComboBoxItem Content="{DynamicResource Custom}" Tag="Custom"/>
+                                </ComboBox>
+                            </Grid>
+
+                            <UniformGrid Columns="2" Rows="3">
+                                <Border Margin="0,0,6,5" Background="#171C27" BorderBrush="#2C3445" BorderThickness="1" CornerRadius="8" Padding="7,4">
+                                    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="42"/></Grid.ColumnDefinitions><TextBlock Text="{DynamicResource EffectStrength}" Foreground="#FFFFFF" FontWeight="SemiBold"/><TextBlock Grid.Column="1" Text="{Binding EffectStrengthPercent, StringFormat='{}{0}%'}" Foreground="#B255FA" TextAlignment="Right"/></Grid><Slider Grid.Row="1" Style="{StaticResource PurpleSliderStyle}" Minimum="0" Maximum="100" Value="{Binding EffectStrengthPercent}" TickFrequency="1" IsSnapToTickEnabled="True"/></Grid>
+                                </Border>
+                                <Border Margin="0,0,0,5" Background="#171C27" BorderBrush="#2C3445" BorderThickness="1" CornerRadius="8" Padding="7,4">
+                                    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="42"/></Grid.ColumnDefinitions><TextBlock Text="{DynamicResource Speed8D}" Foreground="#FFFFFF" FontWeight="SemiBold"/><TextBlock Grid.Column="1" Text="{Binding MovementSpeedPercent, StringFormat='{}{0}%'}" Foreground="#B255FA" TextAlignment="Right"/></Grid><Slider Grid.Row="1" Style="{StaticResource PurpleSliderStyle}" Minimum="0" Maximum="100" Value="{Binding MovementSpeedPercent}" TickFrequency="1" IsSnapToTickEnabled="True"/></Grid>
+                                </Border>
+                                <Border Margin="0,0,6,5" Background="#171C27" BorderBrush="#2C3445" BorderThickness="1" CornerRadius="8" Padding="7,4">
+                                    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="42"/></Grid.ColumnDefinitions><TextBlock Text="{DynamicResource StereoWidth}" Foreground="#FFFFFF" FontWeight="SemiBold"/><TextBlock Grid.Column="1" Text="{Binding StereoWidthPercent, StringFormat='{}{0}%'}" Foreground="#B255FA" TextAlignment="Right"/></Grid><Slider Grid.Row="1" Style="{StaticResource PurpleSliderStyle}" Minimum="0" Maximum="200" Value="{Binding StereoWidthPercent}" TickFrequency="1" IsSnapToTickEnabled="True"/></Grid>
+                                </Border>
+                                <Border Margin="0,0,0,5" Background="#171C27" BorderBrush="#2C3445" BorderThickness="1" CornerRadius="8" Padding="7,4">
+                                    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="42"/></Grid.ColumnDefinitions><TextBlock Text="{DynamicResource ReverbDepth}" Foreground="#FFFFFF" FontWeight="SemiBold"/><TextBlock Grid.Column="1" Text="{Binding EchoDepthPercent, StringFormat='{}{0}%'}" Foreground="#B255FA" TextAlignment="Right"/></Grid><Slider Grid.Row="1" Style="{StaticResource PurpleSliderStyle}" Minimum="0" Maximum="100" Value="{Binding EchoDepthPercent}" TickFrequency="1" IsSnapToTickEnabled="True"/></Grid>
+                                </Border>
+                                <Border Margin="0,0,6,0" Background="#171C27" BorderBrush="#2C3445" BorderThickness="1" CornerRadius="8" Padding="7,4">
+                                    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="42"/></Grid.ColumnDefinitions><TextBlock Text="{DynamicResource RoomSize}" Foreground="#FFFFFF" FontWeight="SemiBold"/><TextBlock Grid.Column="1" Text="{Binding RoomSizePercent, StringFormat='{}{0}%'}" Foreground="#B255FA" TextAlignment="Right"/></Grid><Slider Grid.Row="1" Style="{StaticResource PurpleSliderStyle}" Minimum="0" Maximum="100" Value="{Binding RoomSizePercent}" TickFrequency="1" IsSnapToTickEnabled="True"/></Grid>
+                                </Border>
+                                <Border Background="#171C27" BorderBrush="#2C3445" BorderThickness="1" CornerRadius="8" Padding="7,4">
+                                    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="62"/></Grid.ColumnDefinitions><TextBlock Text="{DynamicResource WetDryMix}" Foreground="#FFFFFF" FontWeight="SemiBold"/><TextBlock Grid.Column="1" Text="{Binding WetMixPercent, StringFormat='{}{0}% Wet'}" Foreground="#B255FA" TextAlignment="Right"/></Grid><Slider Grid.Row="1" Style="{StaticResource PurpleSliderStyle}" Minimum="0" Maximum="100" Value="{Binding WetMixPercent}" TickFrequency="1" IsSnapToTickEnabled="True"/></Grid>
+                                </Border>
+                            </UniformGrid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Direction, balance and output controls. -->
+                <Grid Grid.Column="1" Margin="5,0,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="#121620" BorderBrush="#242B3E" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,7">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource AudioDirection}" FontSize="12.5" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,6"/>
+                            <Border Width="132" Height="132" Background="#1A1525" CornerRadius="16" BorderBrush="#35264A" BorderThickness="2" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                <Grid x:Name="DirectionSurface" Width="132" Height="132" ClipToBounds="True" FlowDirection="LeftToRight">
+                                    <Ellipse Stroke="#B255FA" StrokeThickness="1.2" StrokeDashArray="4 4" Width="92" Height="92" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.95"/>
+                                    <Ellipse Stroke="#2D2140" StrokeThickness="2" Width="112" Height="112" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.7"/>
+                                    <Canvas Width="38" Height="42" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.92" IsHitTestVisible="False">
+                                        <Ellipse Width="14" Height="14" Canvas.Left="12" Canvas.Top="3" Fill="#E8EEF8"/>
+                                        <Path Data="M 3,38 C 5,27 11,21 19,21 C 27,21 33,27 35,38 Z" Fill="#E8EEF8"/>
+                                    </Canvas>
+                                    <Canvas x:Name="DirectionCanvas" Width="132" Height="132" Background="Transparent" Cursor="Hand" FlowDirection="LeftToRight"
+                                            MouseLeftButtonDown="DirectionCanvas_MouseLeftButtonDown"
+                                            MouseMove="DirectionCanvas_MouseMove"
+                                            MouseLeftButtonUp="DirectionCanvas_MouseLeftButtonUp"
+                                            LostMouseCapture="DirectionCanvas_LostMouseCapture"
+                                            ToolTip="{DynamicResource EffectsDirectionDragHint}">
+                                        <Ellipse x:Name="DirectionDot" Fill="#00F2FE" Width="12" Height="12"
+                                                 Stroke="#9EFAFF" StrokeThickness="1"/>
+                                    </Canvas>
+                                </Grid>
+                            </Border>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{DynamicResource MovementPattern}" Foreground="#8E9AA8" FontSize="11" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <ComboBox Grid.Column="1" SelectedValue="{Binding MovementDirection, Mode=TwoWay}" SelectedValuePath="Tag" Height="27" Padding="6,2">
+                                    <ComboBoxItem Content="{DynamicResource LeftToRight}" Tag="L2R"/>
+                                    <ComboBoxItem Content="{DynamicResource RightToLeft}" Tag="R2L"/>
+                                    <ComboBoxItem Content="{DynamicResource Circular}" Tag="Circular"/>
+                                    <ComboBoxItem Content="{DynamicResource Random}" Tag="Random"/>
+                                    <ComboBoxItem Content="{DynamicResource EffectsManualDirection}" Tag="Fixed"/>
+                                </ComboBox>
+                            </Grid>
+                            <Grid Margin="0,5,0,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{DynamicResource EffectsDirectionDragHint}" Foreground="#78869A" FontSize="9.2" TextWrapping="Wrap"/>
+                                <TextBlock Grid.Column="1" Text="{Binding ManualPanPercent, StringFormat='{}{0}%'}" Foreground="#00F2FE" FontSize="9.5" FontWeight="SemiBold"
+                                           FlowDirection="LeftToRight" Margin="8,0,0,0" VerticalAlignment="Top">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsManualDirection}" Value="True">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="1" Background="#121620" BorderBrush="#242B3E" BorderThickness="1" CornerRadius="8" Padding="10,7" Margin="0,0,0,7">
+                        <Grid>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="{DynamicResource MixBalance}" FontSize="12" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                <TextBlock Grid.Column="1" Text="{Binding WetMixPercent, StringFormat='مؤثر {0}%'}" Foreground="#B255FA"/>
+                            </Grid>
+                            <Slider Grid.Row="1" Style="{StaticResource PurpleSliderStyle}" Minimum="0" Maximum="100" Value="{Binding WetMixPercent}" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Row="2" Background="#121620" BorderBrush="#242B3E" BorderThickness="1" CornerRadius="8" Padding="10,7" Margin="0,0,0,7">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid Grid.Row="0">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{DynamicResource CommonSaveSettings}" FontSize="12" FontWeight="Bold" Foreground="#FFFFFF" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <ComboBox Grid.Column="1" SelectedIndex="{Binding OutputFolderModeIndex}" Height="27" Padding="6,2">
+                                    <ComboBoxItem Content="{DynamicResource CommonDefaultFolder}"/>
+                                    <ComboBoxItem Content="{DynamicResource CommonSameSourceFolder}"/>
+                                    <ComboBoxItem Content="{DynamicResource CommonEffectsSubfolder}"/>
+                                    <ComboBoxItem Content="{DynamicResource CommonChooseFolder}"/>
+                                </ComboBox>
+                            </Grid>
+                            <Border Grid.Row="1" Background="#0C1B2A" BorderBrush="#1C2D42" BorderThickness="1" CornerRadius="4" Padding="8,4" Margin="0,5,0,0" FlowDirection="LeftToRight">
+                                <TextBlock Text="{Binding FinalOutputPathDisplayFormatted}" FontSize="9.5" Foreground="#00F2FE" TextAlignment="Left" TextTrimming="CharacterEllipsis" ToolTip="{Binding FinalOutputPathDisplay}"/>
+                            </Border>
+                            <Button Grid.Row="2" Content="{DynamicResource OpenFolderBtn}" Command="{Binding OpenOutputFolderCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}" Height="25" Padding="10,0" FontSize="10" HorizontalAlignment="Right" Margin="0,5,0,0"/>
+                        </Grid>
+                    </Border>
+
+                    <Button Grid.Row="3" Command="{Binding ApplyEffectsCommand}" Style="{StaticResource PagePrimaryActionButtonStyle}" Height="46" MinHeight="46" Background="#9E3FE8" BorderBrush="#C66BFF">
+                        <TextBlock Text="{DynamicResource EffectsActionText}" FontSize="14.5" FontWeight="Bold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Button>
+                </Grid>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

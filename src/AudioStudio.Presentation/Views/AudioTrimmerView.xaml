@@ -1,0 +1,1162 @@
+﻿<UserControl x:Class="AudioStudio.Presentation.Views.AudioTrimmerView"
+
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+
+             xmlns:controls="clr-namespace:AudioStudio.Presentation.Controls"
+
+             mc:Ignorable="d"
+
+             d:DesignHeight="700" d:DesignWidth="920"
+
+             Foreground="#E2E8F0">
+
+    <UserControl.Resources>
+
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+
+
+
+        <!-- Subtle cyan/teal border brushes matching the drag-and-drop theme (#00F2FE) -->
+
+        <SolidColorBrush x:Key="TrimmerButtonBorderBrush" Color="#00F2FE" Opacity="0.38"/>
+
+        <SolidColorBrush x:Key="TrimmerButtonHoverBorderBrush" Color="#00F2FE" Opacity="0.85"/>
+
+        <SolidColorBrush x:Key="TrimmerButtonPressedBorderBrush" Color="#00D0DB" Opacity="0.6"/>
+
+
+
+        <!-- Reusable page-specific secondary button style with subtle cyan border and proper disabled handling -->
+
+        <Style x:Key="TrimmerSecondaryButtonStyle" TargetType="Button">
+
+            <Setter Property="Background" Value="#222838"/>
+
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+
+            <Setter Property="FontWeight" Value="SemiBold"/>
+
+            <Setter Property="FontSize" Value="12"/>
+
+            <Setter Property="BorderBrush" Value="{StaticResource TrimmerButtonBorderBrush}"/>
+
+            <Setter Property="BorderThickness" Value="1"/>
+
+            <Setter Property="Padding" Value="10,4"/>
+
+            <Setter Property="MinHeight" Value="28"/>
+
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+
+            <Setter Property="Cursor" Value="Hand"/>
+
+            <Setter Property="Template">
+
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="border"
+
+                                Background="{TemplateBinding Background}" 
+
+                                BorderBrush="{TemplateBinding BorderBrush}"
+
+                                BorderThickness="{TemplateBinding BorderThickness}"
+
+                                CornerRadius="8"
+
+                                Padding="{TemplateBinding Padding}"
+
+                                SnapsToDevicePixels="True">
+
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver" Value="True">
+
+                                <Setter TargetName="border" Property="Background" Value="#2A344A"/>
+
+                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource TrimmerButtonHoverBorderBrush}"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+
+                                <Setter TargetName="border" Property="Background" Value="#1A2232"/>
+
+                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource TrimmerButtonPressedBorderBrush}"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource DisabledSurfaceBrush}"/>
+
+                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource DisabledBorderBrush}"/>
+
+                                <Setter TargetName="border" Property="Opacity" Value="0.45"/>
+
+                                <Setter Property="Foreground" Value="{StaticResource DisabledTextBrush}"/>
+
+                                <Setter Property="Cursor" Value="Arrow"/>
+
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+
+            </Setter>
+
+        </Style>
+
+
+
+        <!-- Compact button style for segment edit and delete actions -->
+
+        <Style x:Key="TrimmerSmallButtonStyle" TargetType="Button" BasedOn="{StaticResource TrimmerSecondaryButtonStyle}">
+
+            <Setter Property="FontSize" Value="10.5"/>
+
+            <Setter Property="Padding" Value="6,1"/>
+
+            <Setter Property="MinHeight" Value="24"/>
+
+            <Setter Property="Height" Value="24"/>
+
+            <Setter Property="Template">
+
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="border"
+
+                                Background="{TemplateBinding Background}" 
+
+                                BorderBrush="{TemplateBinding BorderBrush}"
+
+                                BorderThickness="{TemplateBinding BorderThickness}"
+
+                                CornerRadius="6"
+
+                                Padding="{TemplateBinding Padding}"
+
+                                SnapsToDevicePixels="True">
+
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver" Value="True">
+
+                                <Setter TargetName="border" Property="Background" Value="#2A344A"/>
+
+                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource TrimmerButtonHoverBorderBrush}"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+
+                                <Setter TargetName="border" Property="Background" Value="#1A2232"/>
+
+                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource TrimmerButtonPressedBorderBrush}"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource DisabledSurfaceBrush}"/>
+
+                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource DisabledBorderBrush}"/>
+
+                                <Setter TargetName="border" Property="Opacity" Value="0.45"/>
+
+                                <Setter Property="Foreground" Value="{StaticResource DisabledTextBrush}"/>
+
+                                <Setter Property="Cursor" Value="Arrow"/>
+
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+
+            </Setter>
+
+        </Style>
+
+
+
+        <!-- Main trim action button style with subtle cyan border when enabled and dark disabled state -->
+
+        <Style x:Key="TrimmerPrimaryActionButtonStyle" TargetType="Button" BasedOn="{StaticResource PagePrimaryActionButtonStyle}">
+
+            <Setter Property="Background" Value="#F07800"/>
+
+            <Setter Property="BorderBrush" Value="{StaticResource TrimmerButtonBorderBrush}"/>
+
+            <Setter Property="BorderThickness" Value="1"/>
+
+        </Style>
+
+
+
+        <!-- Compact ComboBox item style for trimmer output rail -->
+
+        <Style x:Key="TrimmerComboBoxItemStyle" TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
+
+            <Setter Property="FontSize" Value="11.5"/>
+
+            <Setter Property="Padding" Value="8,4"/>
+
+        </Style>
+
+
+
+        <!-- Compact ComboBox style for trimmer rail to prevent text truncation -->
+
+        <Style x:Key="TrimmerComboBoxStyle" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+
+            <Setter Property="FontSize" Value="11.5"/>
+
+            <Setter Property="Height" Value="30"/>
+
+            <Setter Property="MinHeight" Value="30"/>
+
+            <Setter Property="Padding" Value="8,2"/>
+
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+
+            <Setter Property="ItemContainerStyle" Value="{StaticResource TrimmerComboBoxItemStyle}"/>
+
+        </Style>
+
+
+
+        <!-- CheckBox style with robust RTL gap column and text wrapping -->
+
+        <Style x:Key="TrimmerCheckBoxStyle" TargetType="CheckBox">
+
+            <Setter Property="Foreground" Value="#D1D5DB"/>
+
+            <Setter Property="FontSize" Value="11.5"/>
+
+            <Setter Property="Cursor" Value="Hand"/>
+
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+
+            <Setter Property="Template">
+
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="CheckBox">
+
+                        <Grid Margin="0,3" VerticalAlignment="Center">
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="Auto"/>
+
+                                <ColumnDefinition Width="8"/>
+
+                                <ColumnDefinition Width="*"/>
+
+                            </Grid.ColumnDefinitions>
+
+                            <Border x:Name="CheckBoxBorder" Grid.Column="0" Width="16" Height="16" CornerRadius="4"
+
+                                    Background="#171D29" BorderBrush="#526078" BorderThickness="1"
+
+                                    VerticalAlignment="Center">
+
+                                <Path x:Name="CheckMark" Data="M 2,8 L 6,12 L 14,3"
+
+                                      Stroke="#00F2FE" StrokeThickness="2" StrokeStartLineCap="Round"
+
+                                      StrokeEndLineCap="Round" Visibility="Collapsed"/>
+
+                            </Border>
+
+                            <ContentPresenter Grid.Column="2" VerticalAlignment="Center">
+
+                                <ContentPresenter.Resources>
+
+                                    <Style TargetType="TextBlock">
+
+                                        <Setter Property="TextWrapping" Value="Wrap"/>
+
+                                    </Style>
+
+                                </ContentPresenter.Resources>
+
+                            </ContentPresenter>
+
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsChecked" Value="True">
+
+                                <Setter TargetName="CheckBoxBorder" Property="Background" Value="#12303A"/>
+
+                                <Setter TargetName="CheckBoxBorder" Property="BorderBrush" Value="#00F2FE"/>
+
+                                <Setter TargetName="CheckMark" Property="Visibility" Value="Visible"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsMouseOver" Value="True">
+
+                                <Setter TargetName="CheckBoxBorder" Property="BorderBrush" Value="#00F2FE"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+
+                                <Setter Property="Opacity" Value="0.48"/>
+
+                                <Setter Property="Cursor" Value="Arrow"/>
+
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+
+            </Setter>
+
+        </Style>
+
+    </UserControl.Resources>
+
+
+
+    <Grid Margin="10,4,10,6" FlowDirection="{DynamicResource AppFlowDirection}">
+
+        <Grid.RowDefinitions>
+
+            <RowDefinition Height="Auto"/>
+
+            <RowDefinition Height="*"/>
+
+            <RowDefinition Height="Auto"/>
+
+        </Grid.RowDefinitions>
+
+
+
+        <!-- Shared compact page header. -->
+
+        <Border Grid.Row="0" Margin="0,0,0,6" Padding="12,6"
+
+                Background="#13161F" BorderBrush="#222736" BorderThickness="1" CornerRadius="8">
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+
+                    <ColumnDefinition Width="Auto"/>
+
+                    <ColumnDefinition Width="10"/>
+
+                    <ColumnDefinition Width="*"/>
+
+                    <ColumnDefinition Width="8"/>
+
+                    <ColumnDefinition Width="Auto"/>
+
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Width="36" Height="36" CornerRadius="8" Background="#2A1E15"
+
+                        BorderBrush="#FF7A00" BorderThickness="1">
+
+                    <TextBlock Text="&#xE8C6;" Style="{StaticResource FlatPageIconStyle}" Foreground="#FF9B32"/>
+
+                </Border>
+
+                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+
+                    <TextBlock Text="{DynamicResource TrimmerTitle}" FontSize="16" FontWeight="Bold" Foreground="#FFFFFF"/>
+
+                    <TextBlock Text="{DynamicResource TrimmerPageSubtitle}" FontSize="11.5" Foreground="#8E9AA8" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
+
+                </StackPanel>
+
+                <Border Grid.Column="4" MinWidth="58" Background="#142824" BorderBrush="#00E676"
+
+                        BorderThickness="1" CornerRadius="8" Padding="10,3" VerticalAlignment="Center">
+
+                    <TextBlock Text="{Binding StatusText}" FontSize="11" FontWeight="SemiBold" Foreground="#00E676"/>
+
+                </Border>
+
+            </Grid>
+
+        </Border>
+
+
+
+        <!-- The same primary-workspace / compact-control-rail layout used by Audio Enhancement. -->
+
+        <Grid Grid.Row="1" Margin="0,0,0,6">
+
+            <Grid.ColumnDefinitions>
+
+                <!-- In RTL column 0 is the right workspace and column 1 is
+
+                     the left output rail. Keep the waveform workspace wider. -->
+
+                <ColumnDefinition Width="1.35*"/>
+
+                <ColumnDefinition Width="0.95*"/>
+
+            </Grid.ColumnDefinitions>
+
+
+
+            <!-- Primary file and timing workspace. -->
+
+            <Grid Grid.Column="0" Margin="0,0,5,0">
+
+                <Grid.RowDefinitions>
+
+                    <RowDefinition Height="Auto"/>
+
+                    <RowDefinition Height="Auto"/>
+
+                    <RowDefinition Height="*"/>
+
+                </Grid.RowDefinitions>
+
+
+
+                <Grid Grid.Row="0" Margin="0,0,0,7" Height="160">
+
+                    <controls:DropZoneControl x:Name="TrimmerDropZone"
+
+                                              IsCompact="True"
+
+                                              FileSelected="TrimmerDropZone_FileSelected">
+
+                        <controls:DropZoneControl.Style>
+
+                            <Style TargetType="controls:DropZoneControl">
+
+                                <Setter Property="Visibility" Value="Visible"/>
+
+                                <Style.Triggers>
+
+                                    <DataTrigger Binding="{Binding HasSelectedFile}" Value="True">
+
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+
+                                    </DataTrigger>
+
+                                </Style.Triggers>
+
+                            </Style>
+
+                        </controls:DropZoneControl.Style>
+
+                    </controls:DropZoneControl>
+
+
+
+                    <Border Padding="10,8" Background="#121620" BorderBrush="#00F2FE"
+
+                            BorderThickness="1" CornerRadius="10"
+
+                            Visibility="{Binding HasSelectedFile, Converter={StaticResource BooleanToVisibilityConverter}}">
+
+                        <Grid>
+
+                            <Grid.RowDefinitions>
+
+                                <RowDefinition Height="Auto"/>
+
+                                <RowDefinition Height="*"/>
+
+                            </Grid.RowDefinitions>
+
+                            <Grid Margin="0,0,0,5">
+
+                                <Grid.ColumnDefinitions>
+
+                                    <ColumnDefinition Width="Auto"/>
+
+                                    <ColumnDefinition Width="*"/>
+
+                                    <ColumnDefinition Width="Auto"/>
+
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="{DynamicResource CommonCurrentFile}" Foreground="#8E9AA8" FontSize="11" VerticalAlignment="Center"/>
+
+                                <TextBlock Grid.Column="1" Text="{Binding SelectedFileName}" Foreground="#00F2FE"
+
+                                           FontSize="11" FontWeight="Bold" Margin="6,0,10,0" VerticalAlignment="Center"
+
+                                           FlowDirection="LeftToRight" TextAlignment="Left" TextTrimming="CharacterEllipsis"
+
+                                           ToolTip="{Binding SelectedFileName}"/>
+
+                                <Button Grid.Column="2" Content="{DynamicResource CommonChangeFile}"
+
+                                        Command="{Binding ClearSelectionCommand}" Background="Transparent"
+
+                                        Foreground="#FF657A" BorderThickness="0" FontSize="10" Cursor="Hand" Padding="4,0"/>
+
+                            </Grid>
+
+
+
+                            <Border Grid.Row="1" Background="#0C101A" BorderBrush="#1C2331"
+
+                                    BorderThickness="1" CornerRadius="5" ClipToBounds="True">
+
+                                <Grid>
+
+                                    <Image Source="{Binding WaveformImagePath}" Stretch="Fill"/>
+
+                                    <Canvas x:Name="WaveformCanvas" SizeChanged="WaveformCanvas_SizeChanged">
+
+                                        <Rectangle x:Name="MaskLeft" Height="{Binding ActualHeight, ElementName=WaveformCanvas}"
+
+                                                   Fill="#99000000" Canvas.Left="0"/>
+
+                                        <Rectangle x:Name="MaskRight" Height="{Binding ActualHeight, ElementName=WaveformCanvas}"
+
+                                                   Fill="#99000000"/>
+
+                                        <Rectangle x:Name="SelectionRect" Height="{Binding ActualHeight, ElementName=WaveformCanvas}"
+
+                                                   Fill="#33FF7A00" Stroke="#FF7A00" StrokeThickness="1"/>
+
+                                        <Thumb x:Name="StartThumb" DragDelta="StartThumb_DragDelta" Width="12"
+
+                                               Height="{Binding ActualHeight, ElementName=WaveformCanvas}">
+
+                                            <Thumb.Template>
+
+                                                <ControlTemplate TargetType="Thumb">
+
+                                                    <Border Background="#FF7A00" CornerRadius="6,0,0,6" Cursor="SizeWE">
+
+                                                        <TextBlock Text="◀" Foreground="White" FontSize="8"
+
+                                                                   VerticalAlignment="Center" HorizontalAlignment="Center"/>
+
+                                                    </Border>
+
+                                                </ControlTemplate>
+
+                                            </Thumb.Template>
+
+                                        </Thumb>
+
+                                        <Thumb x:Name="EndThumb" DragDelta="EndThumb_DragDelta" Width="12"
+
+                                               Height="{Binding ActualHeight, ElementName=WaveformCanvas}">
+
+                                            <Thumb.Template>
+
+                                                <ControlTemplate TargetType="Thumb">
+
+                                                    <Border Background="#FF7A00" CornerRadius="0,6,6,0" Cursor="SizeWE">
+
+                                                        <TextBlock Text="▶" Foreground="White" FontSize="8"
+
+                                                                   VerticalAlignment="Center" HorizontalAlignment="Center"/>
+
+                                                    </Border>
+
+                                                </ControlTemplate>
+
+                                            </Thumb.Template>
+
+                                        </Thumb>
+
+                                    </Canvas>
+
+                                </Grid>
+
+                            </Border>
+
+                        </Grid>
+
+                    </Border>
+
+                </Grid>
+
+
+
+                <Border Grid.Row="1" Background="#121620" BorderBrush="#242B3E" BorderThickness="1"
+
+                        CornerRadius="8" Padding="10,7" Margin="0,0,0,7" IsEnabled="{Binding HasSelectedFile}">
+
+                    <StackPanel>
+
+                        <Grid FlowDirection="LeftToRight" Margin="0,0,0,5">
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="Auto"/>
+
+                                <ColumnDefinition Width="*"/>
+
+                                <ColumnDefinition Width="Auto"/>
+
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0" Text="{Binding PlaybackPositionText}" Foreground="#00F2FE" FontFamily="Consolas" FontWeight="Bold" FontSize="11" VerticalAlignment="Center"/>
+
+                            <Slider x:Name="SeekSlider" Grid.Column="1" Minimum="0" Maximum="{Binding TotalDurationSeconds}" Value="{Binding PlaybackPositionSeconds, Mode=OneWay}"
+
+                                    Margin="10,0" Height="22" VerticalAlignment="Center"
+
+                                    PreviewMouseLeftButtonDown="SeekSlider_MouseLeftButtonDown"
+
+                                    PreviewMouseMove="SeekSlider_MouseMove"
+
+                                    PreviewMouseLeftButtonUp="SeekSlider_MouseLeftButtonUp"
+
+                                    ValueChanged="SeekSlider_ValueChanged"/>
+
+                            <TextBlock Grid.Column="2" Text="{Binding TotalDurationText}" Foreground="#A0AEC0" FontFamily="Consolas" FontSize="11" VerticalAlignment="Center"/>
+
+                        </Grid>
+
+                        <WrapPanel HorizontalAlignment="Center" FlowDirection="LeftToRight">
+
+                            <Button Content="{DynamicResource CommonPlay}" Click="PlayPreview_Click"
+
+                                    Style="{StaticResource TrimmerSecondaryButtonStyle}" Height="30" Padding="12,2" Margin="0,0,5,0"/>
+
+                            <Button Content="{DynamicResource CommonPause}" Click="PausePreview_Click"
+
+                                    Style="{StaticResource TrimmerSecondaryButtonStyle}" Height="30" Padding="12,2" Margin="0,0,5,0"/>
+
+                            <Button Content="{DynamicResource CommonStop}" Click="StopPreview_Click"
+
+                                    Style="{StaticResource TrimmerSecondaryButtonStyle}" Height="30" Padding="12,2" Margin="0,0,12,0"/>
+
+                            <Button Content="{DynamicResource TrimmerSetStartFromPlayback}" Command="{Binding SetStartFromPlaybackCommand}"
+
+                                    Style="{StaticResource TrimmerSecondaryButtonStyle}" Height="30" Padding="10,2" Margin="0,0,5,0"/>
+
+                            <Button Content="{DynamicResource TrimmerSetEndFromPlayback}" Command="{Binding SetEndFromPlaybackCommand}"
+
+                                    Style="{StaticResource TrimmerSecondaryButtonStyle}" Height="30" Padding="10,2"/>
+
+                        </WrapPanel>
+
+                        <Grid Margin="0,5,0,0">
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="*"/>
+
+                                <ColumnDefinition Width="Auto"/>
+
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Text="{Binding CurrentSegmentLabel}" Foreground="#FF9B32" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+
+                            <MediaElement x:Name="PreviewPlayer" Grid.Column="1" Visibility="Collapsed" LoadedBehavior="Manual" UnloadedBehavior="Stop"
+
+                                          MediaOpened="PreviewPlayer_MediaOpened" MediaEnded="PreviewPlayer_MediaEnded"
+
+                                          MediaFailed="PreviewPlayer_MediaFailed"/>
+
+                        </Grid>
+
+                    </StackPanel>
+
+                </Border>
+
+
+
+                <Border Grid.Row="2" Background="#121620" BorderBrush="#242B3E" BorderThickness="1"
+
+                        CornerRadius="8" Padding="10,8" IsEnabled="{Binding HasSelectedFile}">
+
+                    <StackPanel>
+
+                        <TextBlock Text="{DynamicResource TrimmerTimingTitle}" FontSize="12.5"
+
+                                   FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,8"/>
+
+                        <Grid Margin="0,0,0,8">
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="0.95*"/>
+
+                                <ColumnDefinition Width="10"/>
+
+                                <ColumnDefinition Width="0.95*"/>
+
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel>
+
+                                <TextBlock Text="{DynamicResource TrimmerStartTime}" FontSize="10.5" Foreground="#8E9AA8" Margin="0,0,0,2"/>
+
+                                <TextBox x:Name="StartTimeTextBox" Text="{Binding StartTimeText, Mode=OneWay}"
+
+                                         Background="#1C2331" Foreground="#00F2FE" BorderBrush="#242B3E"
+
+                                         Padding="6" FontWeight="Bold" FontFamily="Consolas" FontSize="13"
+
+                                         MaxLength="12" FlowDirection="LeftToRight" TextAlignment="Center"
+
+                                         PreviewTextInput="Timecode_PreviewTextInput"
+
+                                         PreviewKeyDown="Timecode_PreviewKeyDown"
+
+                                         TextChanged="Timecode_TextChanged"
+
+                                         LostFocus="Timecode_LostFocus"
+
+                                         DataObject.Pasting="Timecode_Pasting"/>
+
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+
+                                <TextBlock Text="{DynamicResource TrimmerEndTime}" FontSize="10.5" Foreground="#8E9AA8" Margin="0,0,0,2"/>
+
+                                <TextBox x:Name="EndTimeTextBox" Text="{Binding EndTimeText, Mode=OneWay}"
+
+                                         Background="#1C2331" Foreground="#00F2FE" BorderBrush="#242B3E"
+
+                                         Padding="6" FontWeight="Bold" FontFamily="Consolas" FontSize="13"
+
+                                         MaxLength="12" FlowDirection="LeftToRight" TextAlignment="Center"
+
+                                         PreviewTextInput="Timecode_PreviewTextInput"
+
+                                         PreviewKeyDown="Timecode_PreviewKeyDown"
+
+                                         TextChanged="Timecode_TextChanged"
+
+                                         LostFocus="Timecode_LostFocus"
+
+                                         DataObject.Pasting="Timecode_Pasting"/>
+
+                            </StackPanel>
+
+                        </Grid>
+
+                        <Grid Margin="0,0,0,7">
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="*"/>
+
+                                <ColumnDefinition Width="Auto"/>
+
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0" Text="{DynamicResource TrimmerDuration}" Foreground="#8E9AA8" FontSize="11.5" VerticalAlignment="Center"/>
+
+                            <TextBlock Grid.Column="1" Text="{Binding TrimDurationText}"
+
+                                       Foreground="#FF7A00" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
+
+                        </Grid>
+
+                        <Grid Margin="0,0,0,7">
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="*"/>
+
+                                <ColumnDefinition Width="Auto"/>
+
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Text="{DynamicResource TrimmerSegmentsTitle}" FontSize="11.5" FontWeight="Bold" Foreground="#A0AEC0" VerticalAlignment="Center"/>
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+
+                                <Button Content="{Binding SegmentActionText}" Command="{Binding AddSegmentCommand}"
+
+                                        Style="{StaticResource TrimmerSecondaryButtonStyle}" Height="28" Padding="10,2" Margin="3,0"/>
+
+                                <Button Content="{DynamicResource TrimmerClearSegments}" Command="{Binding ClearSegmentsCommand}"
+
+                                        Style="{StaticResource TrimmerSecondaryButtonStyle}" Height="28" Padding="10,2" Margin="3,0"/>
+
+                            </StackPanel>
+
+                        </Grid>
+
+                        <Border Background="#0C101A" BorderBrush="#1C2331" BorderThickness="1" CornerRadius="5"
+
+                                MaxHeight="96" Padding="6,3" Margin="0,0,0,7">
+
+                            <StackPanel>
+
+                                <Grid Margin="0,0,0,3">
+
+                                    <Grid.ColumnDefinitions>
+
+                                        <ColumnDefinition Width="28"/>
+
+                                        <ColumnDefinition Width="*"/>
+
+                                        <ColumnDefinition Width="*"/>
+
+                                        <ColumnDefinition Width="*"/>
+
+                                        <ColumnDefinition Width="Auto"/>
+
+                                        <ColumnDefinition Width="Auto"/>
+
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="#" Foreground="#64748B" FontSize="9" VerticalAlignment="Center"/>
+
+                                    <TextBlock Grid.Column="1" Text="{DynamicResource TrimmerStartTimeShort}" Foreground="#8E9AA8" FontSize="9" VerticalAlignment="Center"/>
+
+                                    <TextBlock Grid.Column="2" Text="{DynamicResource TrimmerEndTimeShort}" Foreground="#8E9AA8" FontSize="9" VerticalAlignment="Center"/>
+
+                                    <TextBlock Grid.Column="3" Text="{DynamicResource TrimmerDurationShort}" Foreground="#8E9AA8" FontSize="9" VerticalAlignment="Center"/>
+
+                                    <TextBlock Grid.Column="4" Text="{DynamicResource TrimmerEditSegment}" Foreground="#8E9AA8" FontSize="9" Margin="4,0" VerticalAlignment="Center"/>
+
+                                    <TextBlock Grid.Column="5" Text="" Width="24"/>
+
+                                </Grid>
+
+                                <ScrollViewer MaxHeight="66" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+
+                                    <ItemsControl ItemsSource="{Binding Segments}">
+
+                                        <ItemsControl.ItemTemplate>
+
+                                            <DataTemplate>
+
+                                                <Grid Margin="0,2">
+
+                                                    <Grid.ColumnDefinitions>
+
+                                                        <ColumnDefinition Width="28"/>
+
+                                                        <ColumnDefinition Width="*"/>
+
+                                                        <ColumnDefinition Width="*"/>
+
+                                                        <ColumnDefinition Width="*"/>
+
+                                                        <ColumnDefinition Width="Auto"/>
+
+                                                        <ColumnDefinition Width="Auto"/>
+
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <TextBlock Text="{Binding Number}" Foreground="#64748B" FontSize="10" VerticalAlignment="Center"/>
+
+                                                    <TextBlock Grid.Column="1" Text="{Binding StartText}" Foreground="#00F2FE" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center"/>
+
+                                                    <TextBlock Grid.Column="2" Text="{Binding EndText}" Foreground="#00F2FE" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center"/>
+
+                                                    <TextBlock Grid.Column="3" Text="{Binding DurationText}" Foreground="#A0AEC0" FontFamily="Consolas" FontSize="10" VerticalAlignment="Center"/>
+
+                                                    <Button Grid.Column="4" Content="{DynamicResource TrimmerEditSegment}" Command="{Binding DataContext.EditSegmentCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+
+                                                            CommandParameter="{Binding}" Style="{StaticResource TrimmerSmallButtonStyle}" Margin="4,0"/>
+
+                                                    <Button Grid.Column="5" Content="×" Command="{Binding DataContext.RemoveSegmentCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+
+                                                            CommandParameter="{Binding}" Style="{StaticResource TrimmerSmallButtonStyle}" Width="24" Padding="0" Foreground="#FF657A"/>
+
+                                                </Grid>
+
+                                            </DataTemplate>
+
+                                        </ItemsControl.ItemTemplate>
+
+                                    </ItemsControl>
+
+                                </ScrollViewer>
+
+                            </StackPanel>
+
+                        </Border>
+
+                    </StackPanel>
+
+                </Border>
+
+            </Grid>
+
+
+
+            <!-- Compact output and action rail. -->
+
+            <Grid Grid.Column="1" Margin="5,0,0,0">
+
+                <Grid.RowDefinitions>
+
+                    <RowDefinition Height="Auto"/>
+
+                    <RowDefinition Height="Auto"/>
+
+                    <RowDefinition Height="Auto"/>
+
+                    <RowDefinition Height="*"/>
+
+                </Grid.RowDefinitions>
+
+
+
+                <Border Grid.Row="0" Background="#121620" BorderBrush="#242B3E" BorderThickness="1"
+
+                        CornerRadius="8" Padding="10,8" Margin="0,0,0,7" IsEnabled="{Binding HasSelectedFile}">
+
+                    <StackPanel>
+
+                        <TextBlock Text="{DynamicResource TrimmerOutputTitle}" FontSize="12.5"
+
+                                   FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,8"/>
+
+                        <Grid Margin="0,0,0,6">
+
+                            <Grid.ColumnDefinitions>
+
+                                <ColumnDefinition Width="80"/>
+
+                                <ColumnDefinition Width="8"/>
+
+                                <ColumnDefinition Width="*"/>
+
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel>
+
+                                <TextBlock Text="{DynamicResource CommonFormatField}" FontSize="10.5" Foreground="#8E9AA8" Margin="0,0,0,2"/>
+
+                                <ComboBox SelectedItem="{Binding SelectedFormat}" ItemsSource="{Binding Formats}"
+
+                                          Style="{StaticResource TrimmerComboBoxStyle}"
+
+                                          SelectionChanged="FormatCombo_SelectionChanged"/>
+
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+
+                                <TextBlock Text="{DynamicResource CommonQualityField}" FontSize="10.5" Foreground="#8E9AA8" Margin="0,0,0,2"/>
+
+                                <ComboBox Style="{StaticResource TrimmerComboBoxStyle}"
+
+                                          SelectedIndex="0" SelectionChanged="BitrateCombo_SelectionChanged">
+
+                                    <ComboBoxItem Content="{DynamicResource QualityUltra320}" Tag="320"/>
+
+                                    <ComboBoxItem Content="{DynamicResource QualityHigh256}" Tag="256"/>
+
+                                    <ComboBoxItem Content="{DynamicResource QualityStandard192}" Tag="192"/>
+
+                                </ComboBox>
+
+                            </StackPanel>
+
+                        </Grid>
+
+                        <TextBlock Text="{DynamicResource CommonSaveLocationField}" FontSize="10.5" Foreground="#8E9AA8" Margin="0,0,0,2"/>
+
+                        <ComboBox SelectedIndex="{Binding OutputFolderMode}" Style="{StaticResource TrimmerComboBoxStyle}">
+
+                            <ComboBoxItem Content="{DynamicResource CommonDefaultFolder}"/>
+
+                            <ComboBoxItem Content="{DynamicResource CommonSameSourceFolder}"/>
+
+                            <ComboBoxItem Content="{DynamicResource CommonTrimmedSubfolder}"/>
+
+                            <ComboBoxItem Content="{DynamicResource CommonChooseFolder}"/>
+
+                        </ComboBox>
+
+                        <Border Height="1" Background="#242B3E" Margin="0,9,0,8"/>
+
+                        <TextBlock Text="{DynamicResource TrimmerModeTitle}" FontSize="10.5" Foreground="#8E9AA8" Margin="0,0,0,2"/>
+
+                        <ComboBox SelectedIndex="{Binding SegmentModeIndex}" Style="{StaticResource TrimmerComboBoxStyle}" Margin="0,0,0,8">
+
+                            <ComboBoxItem Content="{DynamicResource TrimmerExtractSegments}"/>
+
+                            <ComboBoxItem Content="{DynamicResource TrimmerRemoveSegments}"/>
+
+                        </ComboBox>
+
+                        <TextBlock Text="{DynamicResource TrimmerEffectsTitle}" FontSize="10.5"
+
+                                   FontWeight="Bold" Foreground="#A0AEC0" Margin="0,0,0,3"/>
+
+                        <StackPanel>
+
+                            <CheckBox Style="{StaticResource TrimmerCheckBoxStyle}" Content="{DynamicResource TrimmerFadeIn}" IsChecked="{Binding FadeIn}" Margin="0,3"/>
+
+                            <CheckBox Style="{StaticResource TrimmerCheckBoxStyle}" Content="{DynamicResource TrimmerFadeOut}" IsChecked="{Binding FadeOut}" Margin="0,3"/>
+
+                            <CheckBox Style="{StaticResource TrimmerCheckBoxStyle}" Content="{DynamicResource TrimmerKeepMetadata}" IsChecked="{Binding KeepMetadata}" Margin="0,3"/>
+
+                        </StackPanel>
+
+                    </StackPanel>
+
+                </Border>
+
+
+
+                <Button Grid.Row="1" Command="{Binding TrimCommand}"
+
+                        Style="{StaticResource TrimmerPrimaryActionButtonStyle}"
+
+                        Height="46" MinHeight="46" Margin="0,0,0,7">
+
+                    <TextBlock Text="{DynamicResource TrimBtn}" FontSize="15" FontWeight="Bold"
+
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                </Button>
+
+
+
+                <Border Grid.Row="2" Grid.RowSpan="2" Background="#121620" BorderBrush="#242B3E" BorderThickness="1"
+
+                        CornerRadius="8" Padding="10,8" VerticalAlignment="Stretch">
+
+                    <Grid>
+
+                        <Grid.ColumnDefinitions>
+
+                            <ColumnDefinition Width="*"/>
+
+                            <ColumnDefinition Width="8"/>
+
+                            <ColumnDefinition Width="Auto"/>
+
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+
+                            <TextBlock Text="{DynamicResource TrimmerResultTitle}" FontSize="12.5" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,4"/>
+
+                            <TextBlock Text="{Binding OutputDirectoryPathFormatted}" FontSize="10" Foreground="#00F2FE"
+
+                                       FlowDirection="LeftToRight" TextAlignment="Left" TextTrimming="CharacterEllipsis"
+
+                                       ToolTip="{Binding OutputDirectoryPath}"/>
+
+                        </StackPanel>
+
+                        <Button Grid.Column="2" Command="{Binding OpenOutputCommand}"
+
+                                Style="{StaticResource TrimmerSecondaryButtonStyle}" Height="34" Padding="12,4"
+
+                                Content="{DynamicResource OpenFolderBtnText}"
+
+                                ToolTip="{DynamicResource OpenFolderBtnText}"/>
+
+                    </Grid>
+
+                </Border>
+
+            </Grid>
+
+        </Grid>
+
+
+
+        <Border Grid.Row="2" Background="#12151C" BorderBrush="#222736" BorderThickness="1" CornerRadius="6" Padding="10,5">
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+
+                    <ColumnDefinition Width="Auto"/>
+
+                    <ColumnDefinition Width="8"/>
+
+                    <ColumnDefinition Width="*"/>
+
+                    <ColumnDefinition Width="8"/>
+
+                    <ColumnDefinition Width="Auto"/>
+
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="{DynamicResource CommonLastOperations}" FontSize="11" FontWeight="Bold"
+
+                           Foreground="#A0AEC0" VerticalAlignment="Center"/>
+
+                <ItemsControl Grid.Column="2" ItemsSource="{Binding OperationsLog}" VerticalAlignment="Center">
+
+                    <ItemsControl.ItemsPanel>
+
+                        <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+
+                    </ItemsControl.ItemsPanel>
+
+                    <ItemsControl.ItemTemplate>
+
+                        <DataTemplate>
+
+                            <StackPanel Orientation="Horizontal" Margin="6,0">
+
+                                <TextBlock Text="✓ " Foreground="#00E676" FontWeight="Bold" FontSize="11"/>
+
+                                <TextBlock Text="{Binding Message}" Foreground="#E2E8F0" FontSize="11" Margin="0,0,6,0"/>
+
+                                <TextBlock Text="{Binding Time}" Foreground="#64748B" FontSize="10" VerticalAlignment="Center"/>
+
+                            </StackPanel>
+
+                        </DataTemplate>
+
+                    </ItemsControl.ItemTemplate>
+
+                </ItemsControl>
+
+                <Button Grid.Column="4" Content="{DynamicResource CommonClearLog}" Command="{Binding ClearLogCommand}"
+
+                        Style="{StaticResource TrimmerSecondaryButtonStyle}" Height="26" Padding="9,2" FontSize="10.5"/>
+
+            </Grid>
+
+        </Border>
+
+    </Grid>
+
+</UserControl>
+

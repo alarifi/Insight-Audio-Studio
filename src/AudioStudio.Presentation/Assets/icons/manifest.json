@@ -1,0 +1,3142 @@
+{
+  "package": "InsightAudioStudio_IconPack_A",
+  "grid": {
+    "columns": 4,
+    "rows": 2
+  },
+  "sizes": [
+    32,
+    48,
+    64,
+    96,
+    128,
+    256,
+    512
+  ],
+  "icons": [
+    {
+      "name": "dashboard_home",
+      "sheet": 1,
+      "grid_row": 1,
+      "grid_column": 1,
+      "source_sheet_dimensions": [
+        1774,
+        887
+      ],
+      "source_component_bbox": [
+        67,
+        71,
+        422,
+        424
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 355,
+        "source_bbox_bottom": 353,
+        "content_width": 355,
+        "content_height": 353,
+        "transparent_padding": 57,
+        "master_canvas": 469
+      },
+      "original_dimensions": [
+        469,
+        469
+      ],
+      "original_edge_margins": {
+        "left": 57,
+        "top": 58,
+        "right": 57,
+        "bottom": 58
+      },
+      "original_sha256": "ca8de5bdc88a1f50ba8e472242fdacbd33a5bd3e0e21e0a0b19d94e41cb9c39c",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 2,
+            "right": 2,
+            "bottom": 3
+          },
+          "sha256": "14446950f75096f19d88509adfec7139f07316d7e70a9b8391790144ca3a528b"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 4,
+            "top": 4,
+            "right": 4,
+            "bottom": 5
+          },
+          "sha256": "99d3a4abc9ace8ac798fdc3665a494cc70579bc821e5bc90962073fe7a0e8b78"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 7,
+            "top": 6,
+            "right": 7,
+            "bottom": 8
+          },
+          "sha256": "7f824e393d906f53f6d67dbce057597b362e86281609a9452e7d8efc9d0fe5d8"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 11,
+            "top": 11,
+            "right": 11,
+            "bottom": 12
+          },
+          "sha256": "4d878e3f2bea0ff47615afe1bbe32e426b7728ea6b3a4fc44ec444418a789808"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 16,
+            "top": 15,
+            "right": 16,
+            "bottom": 16
+          },
+          "sha256": "702c480e5bf1e9cf9b8bb8bcd8bd21bed4dc19e7faf51b31c4f3e07f0f19de50"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 31,
+            "top": 32,
+            "right": 32,
+            "bottom": 32
+          },
+          "sha256": "699e821d425f21c45326b1cddf140ac999110a6b3aca105571fca5a79021cec3"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 62,
+            "top": 63,
+            "right": 62,
+            "bottom": 63
+          },
+          "sha256": "6550f57bbba7604d029c2110b94a70335303f47c4c15e12df7eaeb29c703997f"
+        }
+      }
+    },
+    {
+      "name": "ai_vocal_separation",
+      "sheet": 1,
+      "grid_row": 1,
+      "grid_column": 2,
+      "source_sheet_dimensions": [
+        1774,
+        887
+      ],
+      "source_component_bbox": [
+        495,
+        71,
+        851,
+        421
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 356,
+        "source_bbox_bottom": 350,
+        "content_width": 356,
+        "content_height": 350,
+        "transparent_padding": 57,
+        "master_canvas": 470
+      },
+      "original_dimensions": [
+        470,
+        470
+      ],
+      "original_edge_margins": {
+        "left": 57,
+        "top": 60,
+        "right": 57,
+        "bottom": 60
+      },
+      "original_sha256": "567585c60ccd22efd8d3c425087be2c3a06708fdba054cf474c45c56136218f5",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 2,
+            "right": 2,
+            "bottom": 3
+          },
+          "sha256": "e79142a4643343abc0f9fb6fe9e27e50319f0270103697e087dde6cb4d8cdf30"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 4,
+            "top": 4,
+            "right": 4,
+            "bottom": 5
+          },
+          "sha256": "b71e8636c5a1d1793798d0a7f5f7ad2bc833ed1fc7529f2263f8436f60d5d9e2"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 7,
+            "top": 7,
+            "right": 7,
+            "bottom": 8
+          },
+          "sha256": "fe44582a276b997ebd9c60e833ef2fe725593e21fcdbf74293359c3f02a63eb4"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 11,
+            "top": 11,
+            "right": 11,
+            "bottom": 12
+          },
+          "sha256": "6406b1ce52b20c10984ef20b561ec8aea566364a18ed0e24c1dd547811b9c335"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 16,
+            "top": 16,
+            "right": 16,
+            "bottom": 17
+          },
+          "sha256": "d9b01a6a1d32d540aff902a63e80e0f0d0d20ac4aa2af99e742da24c80a3ede1"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 32,
+            "top": 33,
+            "right": 31,
+            "bottom": 33
+          },
+          "sha256": "9eeb708a2415b37ed9a8771d56d464fce4b045d842003a2653157f18a3f10962"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 62,
+            "top": 65,
+            "right": 62,
+            "bottom": 65
+          },
+          "sha256": "a13fc8bb2481d0471ae18277b19f1a8ca26b1d408588904d0d57205f415556a4"
+        }
+      }
+    },
+    {
+      "name": "audio_file_repair",
+      "sheet": 1,
+      "grid_row": 1,
+      "grid_column": 3,
+      "source_sheet_dimensions": [
+        1774,
+        887
+      ],
+      "source_component_bbox": [
+        931,
+        71,
+        1280,
+        427
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 349,
+        "source_bbox_bottom": 356,
+        "content_width": 349,
+        "content_height": 356,
+        "transparent_padding": 57,
+        "master_canvas": 470
+      },
+      "original_dimensions": [
+        470,
+        470
+      ],
+      "original_edge_margins": {
+        "left": 60,
+        "top": 57,
+        "right": 61,
+        "bottom": 57
+      },
+      "original_sha256": "102d78ad0142723ac967d0ec05d9166b2f7f3a58f22406f5fa35731ebaf25cf2",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 2,
+            "right": 2,
+            "bottom": 3
+          },
+          "sha256": "8c05136047b1a5ca593658bb5ca49f653a8417981b35bd0c6be0c25d76429708"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 4,
+            "top": 4,
+            "right": 5,
+            "bottom": 5
+          },
+          "sha256": "8f993d8bc599cbcb20bd1a3a1d6840b550b3b3ff63b72163a7a5ad260aa94ccf"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 6,
+            "top": 6,
+            "right": 7,
+            "bottom": 8
+          },
+          "sha256": "8b89d50cac1e3ede43c6392eadc0b865deb26171d47b7dacefaecc406c9908f6"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 11,
+            "top": 11,
+            "right": 12,
+            "bottom": 12
+          },
+          "sha256": "01bcd8ffe07b10979745543b48b36839e96e97a8c1b3058e26f600b149b2c8cd"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 15,
+            "top": 15,
+            "right": 17,
+            "bottom": 16
+          },
+          "sha256": "d6ec4e11fed83e79be167c4c41c7e558366863c878268b20fdc7dbadb3192cf0"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 33,
+            "top": 31,
+            "right": 33,
+            "bottom": 32
+          },
+          "sha256": "c55dc5158c7e25b667123dc10b9639a0d096e59f66f3c56fdbe94166472704ad"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 65,
+            "top": 62,
+            "right": 66,
+            "bottom": 62
+          },
+          "sha256": "91eaf48bdc3a64ee763364bfd38d0577f2bba3561841efda682d5dea4da05270"
+        }
+      }
+    },
+    {
+      "name": "speaker_audio_enhance",
+      "sheet": 1,
+      "grid_row": 1,
+      "grid_column": 4,
+      "source_sheet_dimensions": [
+        1774,
+        887
+      ],
+      "source_component_bbox": [
+        1354,
+        73,
+        1712,
+        422
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 358,
+        "source_bbox_bottom": 349,
+        "content_width": 358,
+        "content_height": 349,
+        "transparent_padding": 58,
+        "master_canvas": 474
+      },
+      "original_dimensions": [
+        474,
+        474
+      ],
+      "original_edge_margins": {
+        "left": 58,
+        "top": 62,
+        "right": 58,
+        "bottom": 63
+      },
+      "original_sha256": "bd8299eac5ddb412951d2b107c00d4ae295f738afcc513a82b6c88501ff69b5a",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 2,
+            "right": 2,
+            "bottom": 3
+          },
+          "sha256": "3e478ee6f848f0845726d2e2f5a8305731b0d02a561b9beeb94c680d9c1cd899"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 4,
+            "top": 4,
+            "right": 5,
+            "bottom": 5
+          },
+          "sha256": "71e9684969b5957e82d6c9820a3843d441979db218fcd8b849e8ec650377ba02"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 7,
+            "top": 7,
+            "right": 7,
+            "bottom": 8
+          },
+          "sha256": "54a58f74b6ad4653b5fbd748a8d8e3b20d4c68b6470db623b2b2bd69c303e89d"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 12,
+            "top": 11,
+            "right": 12,
+            "bottom": 13
+          },
+          "sha256": "9a4cc32bde2d8e6203d8c1aceba74adf32ada7703550e1f26ee613ae8f552f8d"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 16,
+            "top": 16,
+            "right": 16,
+            "bottom": 17
+          },
+          "sha256": "4bcbef23f139b4eaeb1f57ec2a16933eb5ac8aa51639f72195d582091fd0e014"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 31,
+            "top": 33,
+            "right": 32,
+            "bottom": 34
+          },
+          "sha256": "db4a56fab3795ff4512c88bd7b0b8422a18bad70ec67e117e5004dcea6c5d07f"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 63,
+            "top": 67,
+            "right": 63,
+            "bottom": 68
+          },
+          "sha256": "0077700f13e24024b023570e614a51bf1080c80f64f385296b4512ad42976f89"
+        }
+      }
+    },
+    {
+      "name": "spatial_effects",
+      "sheet": 1,
+      "grid_row": 2,
+      "grid_column": 1,
+      "source_sheet_dimensions": [
+        1774,
+        887
+      ],
+      "source_component_bbox": [
+        71,
+        465,
+        421,
+        808
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 350,
+        "source_bbox_bottom": 343,
+        "content_width": 350,
+        "content_height": 343,
+        "transparent_padding": 56,
+        "master_canvas": 462
+      },
+      "original_dimensions": [
+        462,
+        462
+      ],
+      "original_edge_margins": {
+        "left": 56,
+        "top": 59,
+        "right": 56,
+        "bottom": 60
+      },
+      "original_sha256": "5f54d2154ea260f4c70207e2a3330deca1ed73c6683c6251c48d321c19d15f79",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 2,
+            "right": 2,
+            "bottom": 2
+          },
+          "sha256": "d2815bab10b893375c6792c9eca4b6519be4bdd9144753065759cd0412f32ea9"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 4,
+            "top": 5,
+            "right": 4,
+            "bottom": 4
+          },
+          "sha256": "6cc532150f7bb812559bcb160fe10d4824f8df7b3f021e23e146fb82530a6d93"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 6,
+            "top": 7,
+            "right": 7,
+            "bottom": 7
+          },
+          "sha256": "c096ac0701ad9ecfe4b45c1b9c0e9e1f9a5ac51cd49df5e8d6ba268e0c8ccf1d"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 11,
+            "top": 12,
+            "right": 11,
+            "bottom": 12
+          },
+          "sha256": "4369ef9e11315a8365ce0e5a697f0d11bbcac342adcec8e3e473b9e00524f3a3"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 15,
+            "top": 16,
+            "right": 15,
+            "bottom": 16
+          },
+          "sha256": "6b87400141707cd2c9d3e15bb9b5b61787153c63e8b15297ff3ea093fbc517c3"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 31,
+            "top": 33,
+            "right": 31,
+            "bottom": 33
+          },
+          "sha256": "51b5d553bdc5b2eacabbee0cd6bfbb80cdebf432e93d3de45693e295cce98ce4"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 62,
+            "top": 65,
+            "right": 62,
+            "bottom": 66
+          },
+          "sha256": "46357f349faebd22a09a8d07f19c61d24fca300ea693f1324d1e5e32255d934d"
+        }
+      }
+    },
+    {
+      "name": "audio_trimmer",
+      "sheet": 1,
+      "grid_row": 2,
+      "grid_column": 2,
+      "source_sheet_dimensions": [
+        1774,
+        887
+      ],
+      "source_component_bbox": [
+        497,
+        465,
+        845,
+        819
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 348,
+        "source_bbox_bottom": 354,
+        "content_width": 348,
+        "content_height": 354,
+        "transparent_padding": 57,
+        "master_canvas": 468
+      },
+      "original_dimensions": [
+        468,
+        468
+      ],
+      "original_edge_margins": {
+        "left": 60,
+        "top": 57,
+        "right": 60,
+        "bottom": 57
+      },
+      "original_sha256": "f6efb94b3dfcfcbfef98ff97b65335f62f1bbed2a52b27cfbc13395d028620d1",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 2,
+            "right": 2,
+            "bottom": 3
+          },
+          "sha256": "bfc67a8f381155117e822eb6aecd7e33d86180b88609c5732c3edfd6fc6b474c"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 5,
+            "top": 4,
+            "right": 4,
+            "bottom": 5
+          },
+          "sha256": "bc3ef34cab87c64d4430f6d5e570058a5931b3c2d9aa174d5f0a99bafcf6f44a"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 7,
+            "top": 7,
+            "right": 6,
+            "bottom": 8
+          },
+          "sha256": "0c4a5db0ab22a5658248e73e3c2f7a3a2d768a7809f4d4e481b0c4163491461a"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 12,
+            "top": 11,
+            "right": 11,
+            "bottom": 12
+          },
+          "sha256": "43a682df837b3e4e632cf4b061673dd2c3fa3226da4bdfac8fe9871c285d6f10"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 17,
+            "top": 16,
+            "right": 15,
+            "bottom": 16
+          },
+          "sha256": "f0ddc8e056ffc82698d2235d12ea876951b5844968d53b89de87f03d7baa92a3"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 33,
+            "top": 31,
+            "right": 33,
+            "bottom": 32
+          },
+          "sha256": "5813e21f64816e74eee9a2f12087999efd9e04adb2ed12ae0124a5dc0f1f0c64"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 66,
+            "top": 62,
+            "right": 66,
+            "bottom": 62
+          },
+          "sha256": "cdaf20be6fce1490a9f805b7b73af71658071d5178097edfaed5dbd0b979454a"
+        }
+      }
+    },
+    {
+      "name": "audio_merger",
+      "sheet": 1,
+      "grid_row": 2,
+      "grid_column": 3,
+      "source_sheet_dimensions": [
+        1774,
+        887
+      ],
+      "source_component_bbox": [
+        928,
+        465,
+        1278,
+        813
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 350,
+        "source_bbox_bottom": 348,
+        "content_width": 350,
+        "content_height": 348,
+        "transparent_padding": 56,
+        "master_canvas": 462
+      },
+      "original_dimensions": [
+        462,
+        462
+      ],
+      "original_edge_margins": {
+        "left": 56,
+        "top": 57,
+        "right": 56,
+        "bottom": 57
+      },
+      "original_sha256": "5430b46620eacf049f78103767129ede844fcaae4bb952485563639ca2562189",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 2,
+            "right": 2,
+            "bottom": 2
+          },
+          "sha256": "579fa5837fb29a3352fcf8b9de5a92a21dc8889bc12fcd3e2aee459c254703dc"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 4,
+            "top": 4,
+            "right": 4,
+            "bottom": 5
+          },
+          "sha256": "c4b16e89c3a7751856e3211c890c4241a310716ddbd683ca0a32a882086a5526"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 6,
+            "top": 7,
+            "right": 6,
+            "bottom": 7
+          },
+          "sha256": "e10c8921379da287a141d82aadbd240e2ab61a9cea4979eec2d5f3230e54fdca"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 11,
+            "top": 11,
+            "right": 11,
+            "bottom": 12
+          },
+          "sha256": "37b457450a4154f7c7d33694b03313d2dca07cd23b82fc5658f3ce382a3691dd"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 15,
+            "top": 16,
+            "right": 15,
+            "bottom": 17
+          },
+          "sha256": "65c3146b50c4a0e092375b56ca7811f06822b02a569faaa52f003e7f7397fb9e"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 31,
+            "top": 32,
+            "right": 31,
+            "bottom": 32
+          },
+          "sha256": "8810109368330e90b51859eaf42864b88c8d432cd6bdbe850f704c6ebe4cbc5a"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 62,
+            "top": 63,
+            "right": 62,
+            "bottom": 63
+          },
+          "sha256": "695953683758c2d5a6568285e9812a4aa7044e10b41df415e88adec1b3b33cb0"
+        }
+      }
+    },
+    {
+      "name": "audio_convert_sync",
+      "sheet": 1,
+      "grid_row": 2,
+      "grid_column": 4,
+      "source_sheet_dimensions": [
+        1774,
+        887
+      ],
+      "source_component_bbox": [
+        1355,
+        464,
+        1710,
+        810
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 355,
+        "source_bbox_bottom": 346,
+        "content_width": 355,
+        "content_height": 346,
+        "transparent_padding": 57,
+        "master_canvas": 469
+      },
+      "original_dimensions": [
+        469,
+        469
+      ],
+      "original_edge_margins": {
+        "left": 57,
+        "top": 61,
+        "right": 57,
+        "bottom": 62
+      },
+      "original_sha256": "e1842532dd77456991604d822d4c731a2dc22146450b214a06bbf6e8973696a9",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 2,
+            "right": 2,
+            "bottom": 2
+          },
+          "sha256": "1914c9246e0de2b9da23d37afaf52aaaef510cc745b42fab5cf96679618a9b0e"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 4,
+            "top": 5,
+            "right": 4,
+            "bottom": 5
+          },
+          "sha256": "bc8b7cd4892297d5fc1fa083cb4d37dc2048b6e707c7d91326f2f54caaa531eb"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 7,
+            "top": 7,
+            "right": 7,
+            "bottom": 7
+          },
+          "sha256": "e52d6774beb33a25d2b4a3d8c22f5de78beb2de58e901185f6b3fbe1b456390a"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 11,
+            "top": 12,
+            "right": 12,
+            "bottom": 12
+          },
+          "sha256": "9428601d1fe4733b3528720a75be541ae9f8db23cb5bb4fa4d6c467635277364"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 16,
+            "top": 17,
+            "right": 16,
+            "bottom": 17
+          },
+          "sha256": "4cbe62c8aaf7b2f87dcf3f0ea4574842418a55d3177a5eadbb687be57e6e03c9"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 31,
+            "top": 33,
+            "right": 31,
+            "bottom": 34
+          },
+          "sha256": "71db644a0f9ce5583c38e40e6fe4c5277bbca117017166c8cbd8e9eefebc2410"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 62,
+            "top": 67,
+            "right": 62,
+            "bottom": 68
+          },
+          "sha256": "5efdb81b08902128ed3438388854be5a4cc3ce9c3db057d9c28e50ed99a369cc"
+        }
+      }
+    },
+    {
+      "name": "cover_art_visuals",
+      "sheet": 2,
+      "grid_row": 1,
+      "grid_column": 1,
+      "source_sheet_dimensions": [
+        1691,
+        930
+      ],
+      "source_component_bbox": [
+        106,
+        130,
+        395,
+        405
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 289,
+        "source_bbox_bottom": 275,
+        "content_width": 289,
+        "content_height": 275,
+        "transparent_padding": 47,
+        "master_canvas": 383
+      },
+      "original_dimensions": [
+        383,
+        383
+      ],
+      "original_edge_margins": {
+        "left": 47,
+        "top": 54,
+        "right": 47,
+        "bottom": 54
+      },
+      "original_sha256": "5d0d16a48517601fdb4fc08b3bdbd39ad87517dfd0d100e7dc0a861779fa8d21",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 3,
+            "right": 3,
+            "bottom": 2
+          },
+          "sha256": "b4b111978f56139e3034d4b5194c57aded3b64f9d4e154f611979df1f0873edb"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 4,
+            "top": 5,
+            "right": 5,
+            "bottom": 5
+          },
+          "sha256": "7d713d125f6bfb5ad4c5642dd67230ac226161d7ccc0f785abeb6a9f639d836b"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 6,
+            "top": 8,
+            "right": 8,
+            "bottom": 7
+          },
+          "sha256": "7043b3d4da2ba26b77ddb26648a055dcda602bf654edf99bb4928594f0cfbe5a"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 11,
+            "top": 13,
+            "right": 12,
+            "bottom": 12
+          },
+          "sha256": "98129d8e78241a2fc3af05f0fee5227a2b4bc66b219e02622944530fb62321cd"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 15,
+            "top": 18,
+            "right": 16,
+            "bottom": 17
+          },
+          "sha256": "3b1d8542febcfd62eb07b24a183f6fba0baed23b25ed8ca607be2fe966f95918"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 31,
+            "top": 36,
+            "right": 31,
+            "bottom": 36
+          },
+          "sha256": "9e3f633c5042fa5cab45d3e64dc99637c6b3da4fbe844776e00b9fcd75d0f2da"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 63,
+            "top": 72,
+            "right": 63,
+            "bottom": 72
+          },
+          "sha256": "aa0fc4be84f6ef36c9f2db1163f6d5e0dc8d2aa2662f4982df70e895f06a1754"
+        }
+      }
+    },
+    {
+      "name": "metadata_editor",
+      "sheet": 2,
+      "grid_row": 1,
+      "grid_column": 2,
+      "source_sheet_dimensions": [
+        1691,
+        930
+      ],
+      "source_component_bbox": [
+        499,
+        134,
+        793,
+        404
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 294,
+        "source_bbox_bottom": 270,
+        "content_width": 294,
+        "content_height": 270,
+        "transparent_padding": 48,
+        "master_canvas": 390
+      },
+      "original_dimensions": [
+        390,
+        390
+      ],
+      "original_edge_margins": {
+        "left": 48,
+        "top": 60,
+        "right": 48,
+        "bottom": 60
+      },
+      "original_sha256": "e1d06f0dbdae1809a1b693e86c40bcabb762495801fec792a055cbf8474a8064",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 3,
+            "right": 2,
+            "bottom": 3
+          },
+          "sha256": "99037591d03d9549337af6d844a1bf9d357b93c415a60c6027ab31585ec18480"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 5,
+            "top": 6,
+            "right": 5,
+            "bottom": 5
+          },
+          "sha256": "d7ce6209fb58e28539034cdfc2dc8488747d20f00cc1424d6022e3f989716e46"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 7,
+            "top": 8,
+            "right": 7,
+            "bottom": 8
+          },
+          "sha256": "af30cf91cab2849c3d4d758fa5b8217a57ccab6668ab6534aea21c383be08f00"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 12,
+            "top": 14,
+            "right": 12,
+            "bottom": 13
+          },
+          "sha256": "46e2ff96d8d4e0add3579c739e2112fba9c6e73b4583dca0051dcd42d5970180"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 16,
+            "top": 19,
+            "right": 16,
+            "bottom": 19
+          },
+          "sha256": "b1dcf796893c15d81d9451e1984229984078ad1689bfc008af75c9735913c7b2"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 31,
+            "top": 39,
+            "right": 32,
+            "bottom": 39
+          },
+          "sha256": "798b749b24b70221301c6335cfad8ad123f2d3cc98b7254dfb7e00ca8d9752d3"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 63,
+            "top": 79,
+            "right": 63,
+            "bottom": 79
+          },
+          "sha256": "09a7c28ef9c9724950b9b7fa097b6141f055b290a5d4af8bd29968b4f9bb5a7e"
+        }
+      }
+    },
+    {
+      "name": "transcription_audio_to_text",
+      "sheet": 2,
+      "grid_row": 1,
+      "grid_column": 3,
+      "source_sheet_dimensions": [
+        1691,
+        930
+      ],
+      "source_component_bbox": [
+        899,
+        132,
+        1192,
+        405
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 293,
+        "source_bbox_bottom": 273,
+        "content_width": 293,
+        "content_height": 273,
+        "transparent_padding": 47,
+        "master_canvas": 387
+      },
+      "original_dimensions": [
+        387,
+        387
+      ],
+      "original_edge_margins": {
+        "left": 47,
+        "top": 57,
+        "right": 47,
+        "bottom": 57
+      },
+      "original_sha256": "596cf7088e3677c45017f0329cdc79abbd1eea86a7ef654a48b51c51764d785b",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 3,
+            "right": 2,
+            "bottom": 3
+          },
+          "sha256": "84fa7e64c6db254f4d9669f094ce30002a8978d88c2f75f0739252acfbf867d3"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 5,
+            "top": 5,
+            "right": 5,
+            "bottom": 5
+          },
+          "sha256": "c70465680834a88d149776b0e15bcdd90578aa8ecce35289ce6b53de10277c1d"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 7,
+            "top": 8,
+            "right": 7,
+            "bottom": 8
+          },
+          "sha256": "dc0588002253e45059c17183c8981fc3fa84596698bbea994ae52a8bc349c126"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 12,
+            "top": 14,
+            "right": 12,
+            "bottom": 13
+          },
+          "sha256": "ffaea054fa272f3230dbee5f1a6c4e044f6ab844c929c0b872b78ddd1f3ab1c5"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 16,
+            "top": 19,
+            "right": 16,
+            "bottom": 18
+          },
+          "sha256": "237910a734574a4611dc0e2613b8a1a6d836ccc943abc3632d35a0fba0a7799e"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 31,
+            "top": 38,
+            "right": 31,
+            "bottom": 38
+          },
+          "sha256": "b23c995f0068762ef5832a64f5876d50a670099b3271387523849a3a4f700faa"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 62,
+            "top": 75,
+            "right": 62,
+            "bottom": 75
+          },
+          "sha256": "c36af5e61f6566777e4b093d2c31d0156368e43f76de41f08c97b07b920c6d72"
+        }
+      }
+    },
+    {
+      "name": "music_split",
+      "sheet": 2,
+      "grid_row": 1,
+      "grid_column": 4,
+      "source_sheet_dimensions": [
+        1691,
+        930
+      ],
+      "source_component_bbox": [
+        1300,
+        134,
+        1592,
+        403
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 292,
+        "source_bbox_bottom": 269,
+        "content_width": 292,
+        "content_height": 269,
+        "transparent_padding": 47,
+        "master_canvas": 386
+      },
+      "original_dimensions": [
+        386,
+        386
+      ],
+      "original_edge_margins": {
+        "left": 47,
+        "top": 58,
+        "right": 47,
+        "bottom": 59
+      },
+      "original_sha256": "3b24214ba842d1ffce5ac972368d53fefd44f3213eb5b80bb77e12471cdb1966",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 3,
+            "right": 2,
+            "bottom": 3
+          },
+          "sha256": "1701145c8789ffa1a9562bbabedd99ce698bdadeda4cede053dc9f1515d19d15"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 5,
+            "top": 5,
+            "right": 5,
+            "bottom": 5
+          },
+          "sha256": "9e9b44ca6bf29b6d3149fbf0023cb4c6ab27658a376a911f870d1426244566bd"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 7,
+            "top": 8,
+            "right": 7,
+            "bottom": 8
+          },
+          "sha256": "6766c6660f39ca1064034aa4dd74ce2369d04544616c348cd49f1e6adb0f3751"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 12,
+            "top": 13,
+            "right": 12,
+            "bottom": 13
+          },
+          "sha256": "fc07c401b3da6764fbfff2efb097800bd1d0c2db10a47d840525a0e93399a859"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 16,
+            "top": 19,
+            "right": 16,
+            "bottom": 18
+          },
+          "sha256": "b153581df6e919d2c202965d65162f25925aabb3a9a68424b7739a390120552a"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 31,
+            "top": 38,
+            "right": 31,
+            "bottom": 39
+          },
+          "sha256": "0cbd8f7a78235e3727cdf299538bbdd1374b104d112818df4ee520712578d8a6"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 62,
+            "top": 77,
+            "right": 62,
+            "bottom": 78
+          },
+          "sha256": "8c9996c8c450533ea3a45f30237740af248305e97b690fdd20a450a94f419d9f"
+        }
+      }
+    },
+    {
+      "name": "clean_vocals",
+      "sheet": 2,
+      "grid_row": 2,
+      "grid_column": 1,
+      "source_sheet_dimensions": [
+        1691,
+        930
+      ],
+      "source_component_bbox": [
+        107,
+        513,
+        389,
+        788
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 282,
+        "source_bbox_bottom": 275,
+        "content_width": 282,
+        "content_height": 275,
+        "transparent_padding": 46,
+        "master_canvas": 374
+      },
+      "original_dimensions": [
+        374,
+        374
+      ],
+      "original_edge_margins": {
+        "left": 46,
+        "top": 49,
+        "right": 46,
+        "bottom": 50
+      },
+      "original_sha256": "f3a91b95f90719a85058802ae6fb2be64c5f8e912f6899a330170fc15cc7341f",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 2,
+            "right": 2,
+            "bottom": 2
+          },
+          "sha256": "08b2d223ed0481cc19361674781b440f6d70df5fc71b23e3ac06a0cef98c8bc6"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 4,
+            "top": 5,
+            "right": 4,
+            "bottom": 4
+          },
+          "sha256": "5566b6751c63fdc98797577a1deeb90de628fbbae5d2e526082b903f4a97e519"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 6,
+            "top": 8,
+            "right": 6,
+            "bottom": 7
+          },
+          "sha256": "5f07d6bcb7eed6a7ccdf3f8fd1d88a7f156d9aea7dfc55755721bb0dd3abc541"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 10,
+            "top": 13,
+            "right": 11,
+            "bottom": 11
+          },
+          "sha256": "1b1e73c2e2051ed35ca3352401644136f1d3f27c9da752d1bf5734857215365b"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 15,
+            "top": 17,
+            "right": 15,
+            "bottom": 16
+          },
+          "sha256": "e3ddc0dfa9904c5d7bf275f856ce0f268200af3ab32a491635969a78750c4906"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 31,
+            "top": 34,
+            "right": 31,
+            "bottom": 34
+          },
+          "sha256": "b322d62dfc673b74689ec5a5e8079bee1ee3493efd24d9f2ed23851db8960fe7"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 63,
+            "top": 67,
+            "right": 63,
+            "bottom": 68
+          },
+          "sha256": "9adfba6e19b2154e7f6017a97f2860c6cbe1f7f8a9b91bf4ed45d06e77eb26b1"
+        }
+      }
+    },
+    {
+      "name": "background_music",
+      "sheet": 2,
+      "grid_row": 2,
+      "grid_column": 2,
+      "source_sheet_dimensions": [
+        1691,
+        930
+      ],
+      "source_component_bbox": [
+        500,
+        516,
+        793,
+        790
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 293,
+        "source_bbox_bottom": 274,
+        "content_width": 293,
+        "content_height": 274,
+        "transparent_padding": 47,
+        "master_canvas": 387
+      },
+      "original_dimensions": [
+        387,
+        387
+      ],
+      "original_edge_margins": {
+        "left": 47,
+        "top": 56,
+        "right": 47,
+        "bottom": 57
+      },
+      "original_sha256": "e7dc08768ccb2df75ddb5a1f6501f07e68a359e47620b49c83b73407b75808d0",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 3,
+            "right": 2,
+            "bottom": 3
+          },
+          "sha256": "d3dd4f4c84ed110f22ade950803f20c059a27935563541970bfde8261c5c3d49"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 5,
+            "top": 5,
+            "right": 4,
+            "bottom": 5
+          },
+          "sha256": "5caaea1af466619663423ff58aebe6664934dc582af1bb6712c2c0ed23f62119"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 7,
+            "top": 8,
+            "right": 7,
+            "bottom": 8
+          },
+          "sha256": "1a5e9fbddf38b1bb3f141f39112f298ab092077470c32f647273d2e466f04dca"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 12,
+            "top": 13,
+            "right": 11,
+            "bottom": 13
+          },
+          "sha256": "665af66f9c82b759131e6541aa7005590d78c4f4592f107dd226d51ec2623c97"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 16,
+            "top": 18,
+            "right": 16,
+            "bottom": 18
+          },
+          "sha256": "26f0705c1c04fb7135743e0405dd861b62b21b5b05b84911398c8fca48f3efd2"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 31,
+            "top": 37,
+            "right": 31,
+            "bottom": 38
+          },
+          "sha256": "a0b739119b23ea06d7a74536106707974274c2406316494d133d2e2fb6000f82"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 62,
+            "top": 74,
+            "right": 62,
+            "bottom": 75
+          },
+          "sha256": "95adb0d4db1685d92c13812d41b458f4c5f8ff9d549b1181e358409b2f7e4d47"
+        }
+      }
+    },
+    {
+      "name": "folder_audio",
+      "sheet": 2,
+      "grid_row": 2,
+      "grid_column": 3,
+      "source_sheet_dimensions": [
+        1691,
+        930
+      ],
+      "source_component_bbox": [
+        899,
+        516,
+        1190,
+        788
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 291,
+        "source_bbox_bottom": 272,
+        "content_width": 291,
+        "content_height": 272,
+        "transparent_padding": 47,
+        "master_canvas": 385
+      },
+      "original_dimensions": [
+        385,
+        385
+      ],
+      "original_edge_margins": {
+        "left": 47,
+        "top": 56,
+        "right": 47,
+        "bottom": 57
+      },
+      "original_sha256": "4f1af1529e75d3eead15ead9d7baa1e666c523585c06534ae84d24c0b8d45d7b",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 3,
+            "right": 2,
+            "bottom": 3
+          },
+          "sha256": "6f5930cab7bab5a9ca13a0f815419c57acb6d43de01f52a59ef7631cb92bdb8f"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 5,
+            "top": 5,
+            "right": 4,
+            "bottom": 5
+          },
+          "sha256": "c9f35f37f3982674bbc2450de265f5b5d8d64376f8a32ddc3af7880054c4c21f"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 7,
+            "top": 8,
+            "right": 7,
+            "bottom": 8
+          },
+          "sha256": "af6c7ee7f68bf940a975583eba48240f665478c6425d37a58483f165da32f25c"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 12,
+            "top": 13,
+            "right": 11,
+            "bottom": 13
+          },
+          "sha256": "491fa2a5653f83bebf6aa810c18db67e1af4fbc7a04ad6eb784a15d5b1719ed4"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 16,
+            "top": 18,
+            "right": 16,
+            "bottom": 18
+          },
+          "sha256": "dd91214bd576413882e864ab1440a7e309fdc8d2376971114568fc5ddc43dd3a"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 31,
+            "top": 37,
+            "right": 31,
+            "bottom": 38
+          },
+          "sha256": "11af0b21a2685ace8105bf3ce065d7f1ae15d39c20982ea4d4ccda2c06a19583"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 62,
+            "top": 74,
+            "right": 62,
+            "bottom": 76
+          },
+          "sha256": "ef0234b9025a9098abea06ba06366b3bdfa8b9262424f360cf3c81baa2d2c689"
+        }
+      }
+    },
+    {
+      "name": "folder_audio_output",
+      "sheet": 2,
+      "grid_row": 2,
+      "grid_column": 4,
+      "source_sheet_dimensions": [
+        1691,
+        930
+      ],
+      "source_component_bbox": [
+        1300,
+        516,
+        1586,
+        789
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 286,
+        "source_bbox_bottom": 273,
+        "content_width": 286,
+        "content_height": 273,
+        "transparent_padding": 46,
+        "master_canvas": 378
+      },
+      "original_dimensions": [
+        378,
+        378
+      ],
+      "original_edge_margins": {
+        "left": 46,
+        "top": 52,
+        "right": 46,
+        "bottom": 53
+      },
+      "original_sha256": "f2d210c9e35bbd46aa831e92e1d12351dbb98d8c81954191ac27183699672607",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 2,
+            "right": 2,
+            "bottom": 2
+          },
+          "sha256": "a2788965d230089612dea9c5cf982053b12f6e54983751f1929539f7633d8d2a"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 4,
+            "top": 5,
+            "right": 4,
+            "bottom": 5
+          },
+          "sha256": "4da6e3c10911898e2ff74b760ff6fb11a93f7c89b58cd3272bbc17aa621d1c3c"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 7,
+            "top": 7,
+            "right": 6,
+            "bottom": 7
+          },
+          "sha256": "65ee149e35e8aefc70a43986da60cbc37d5ec4ab2b3de2cf734e6fbc2281b7e5"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 11,
+            "top": 12,
+            "right": 11,
+            "bottom": 12
+          },
+          "sha256": "08102941678888da06faba2ca97f1fbed4cf3ff2d79040b432efeb3ee738ade1"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 16,
+            "top": 17,
+            "right": 15,
+            "bottom": 17
+          },
+          "sha256": "e223eb9e92ad4c45566a098687d13cf6b2b8e069bb6ec20f8d2914c843497c9c"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 31,
+            "top": 35,
+            "right": 31,
+            "bottom": 36
+          },
+          "sha256": "232e9243dc823107458eff1239ed109f2802334272eb97b71cdb53ee5edc5e33"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 62,
+            "top": 70,
+            "right": 62,
+            "bottom": 72
+          },
+          "sha256": "ed33d5c0933e83b707fb172776c82676b013579672ebc262c3c3facbe9b14d2f"
+        }
+      }
+    },
+    {
+      "name": "ai_chip",
+      "sheet": 3,
+      "grid_row": 1,
+      "grid_column": 1,
+      "source_sheet_dimensions": [
+        1691,
+        930
+      ],
+      "source_component_bbox": [
+        96,
+        125,
+        403,
+        433
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 307,
+        "source_bbox_bottom": 308,
+        "content_width": 307,
+        "content_height": 308,
+        "transparent_padding": 50,
+        "master_canvas": 408
+      },
+      "original_dimensions": [
+        408,
+        408
+      ],
+      "original_edge_margins": {
+        "left": 50,
+        "top": 50,
+        "right": 51,
+        "bottom": 50
+      },
+      "original_sha256": "51c299322318b81d688f2beef89a4c53f135df50988ce092fe3ee56086d5c787",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 2,
+            "right": 2,
+            "bottom": 2
+          },
+          "sha256": "51687b3eff1e272aed590a7875ff3182f3f9ed5d79676ede1b2ce2db1fe6628e"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 4,
+            "top": 4,
+            "right": 5,
+            "bottom": 5
+          },
+          "sha256": "c2a06ef271d2c12f1f29e63400828b4cf8fa3235ea805ccde104d6821bbada3f"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 6,
+            "top": 6,
+            "right": 7,
+            "bottom": 8
+          },
+          "sha256": "ea81a13e6efe04c6f7e3e5d6f3543dee438e153af76eb97ebc62add1f802ade1"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 11,
+            "top": 11,
+            "right": 12,
+            "bottom": 12
+          },
+          "sha256": "21a1af341cf8395f58fb2b2c7bd689fb08c954c2327760e03cba80d3d02f02f7"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 15,
+            "top": 15,
+            "right": 16,
+            "bottom": 16
+          },
+          "sha256": "fd4a4a178997cb0600531e1e4118cf8a79547234a5f5014784eadd7797de204a"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 31,
+            "top": 31,
+            "right": 32,
+            "bottom": 31
+          },
+          "sha256": "3677db8108b514b9d980a85a31a910d4039a8b439d49fa927b00f3c9d82dee6b"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 63,
+            "top": 63,
+            "right": 64,
+            "bottom": 63
+          },
+          "sha256": "498b4f805395065ab2ef86438c8e4b3ce2e0be4ba516ae8e41637de3c1e89d13"
+        }
+      }
+    },
+    {
+      "name": "status_verified",
+      "sheet": 3,
+      "grid_row": 1,
+      "grid_column": 2,
+      "source_sheet_dimensions": [
+        1691,
+        930
+      ],
+      "source_component_bbox": [
+        496,
+        126,
+        805,
+        433
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 309,
+        "source_bbox_bottom": 307,
+        "content_width": 309,
+        "content_height": 307,
+        "transparent_padding": 50,
+        "master_canvas": 409
+      },
+      "original_dimensions": [
+        409,
+        409
+      ],
+      "original_edge_margins": {
+        "left": 50,
+        "top": 51,
+        "right": 50,
+        "bottom": 51
+      },
+      "original_sha256": "8e5866b30a1e7f6834a280c9836b7ef72728ce54769bd1b037c90b252a943e60",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 2,
+            "right": 2,
+            "bottom": 3
+          },
+          "sha256": "6caa0c8bb9ba3187a875ef077d45d76b2c5e1456040251b4f88bd86b89a518e1"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 4,
+            "top": 4,
+            "right": 5,
+            "bottom": 5
+          },
+          "sha256": "da4eda33bf6292b8e11a4cfe3379636ed7c21d5795851d596e96eb3b707a1a1b"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 6,
+            "top": 6,
+            "right": 7,
+            "bottom": 8
+          },
+          "sha256": "84b9196971c6b0455bc59b9c7a202ba82b234050b346bffb8ffb2ac20297f2d9"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 10,
+            "top": 11,
+            "right": 12,
+            "bottom": 13
+          },
+          "sha256": "d1b75fce49db54a9cc91447de3c4d2de5976f43601fa725e8659a58df4500328"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 14,
+            "top": 15,
+            "right": 16,
+            "bottom": 17
+          },
+          "sha256": "b8511bc43275065379e3209540593093f62d4cb5baac68eb8b184f36c0361e55"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 31,
+            "top": 32,
+            "right": 31,
+            "bottom": 32
+          },
+          "sha256": "baf8c2adde48cd82521f94423afb22b99f71be76038cdc21331eb17cb5f8d8eb"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 63,
+            "top": 64,
+            "right": 62,
+            "bottom": 64
+          },
+          "sha256": "c9338338646db2d6742e7e284314efa04e3d0e050589ddab157c05b39dc1f504"
+        }
+      }
+    },
+    {
+      "name": "fast_mode",
+      "sheet": 3,
+      "grid_row": 1,
+      "grid_column": 3,
+      "source_sheet_dimensions": [
+        1691,
+        930
+      ],
+      "source_component_bbox": [
+        891,
+        125,
+        1194,
+        433
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 303,
+        "source_bbox_bottom": 308,
+        "content_width": 303,
+        "content_height": 308,
+        "transparent_padding": 50,
+        "master_canvas": 408
+      },
+      "original_dimensions": [
+        408,
+        408
+      ],
+      "original_edge_margins": {
+        "left": 52,
+        "top": 50,
+        "right": 53,
+        "bottom": 50
+      },
+      "original_sha256": "b2790a432fe7b49a4a04d979690c30f97eed8662e12ba77666349f6be88d3924",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 2,
+            "right": 2,
+            "bottom": 2
+          },
+          "sha256": "3b8e6717b456030650e3881f4acafd9584ed0edd269bebf66aa019b72342e8f9"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 4,
+            "top": 4,
+            "right": 4,
+            "bottom": 5
+          },
+          "sha256": "24f774e346e189be3ab02d4bf7c217db40958e8b3603f82ad95598f64a91707a"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 7,
+            "top": 6,
+            "right": 6,
+            "bottom": 8
+          },
+          "sha256": "889b2b98f850935138d28d367eb976f837d141bda98c98e2271e6e32b0101a2e"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 11,
+            "top": 11,
+            "right": 11,
+            "bottom": 12
+          },
+          "sha256": "5db6e5a1e3dacf26b12e70e29633ee67b429fdac1672ad21964e230de4369bbf"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 16,
+            "top": 15,
+            "right": 15,
+            "bottom": 16
+          },
+          "sha256": "7e887c4fd472b41e689d8dcb286cd2995f0fd8e2d399e33f15342f03aaaac78a"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 33,
+            "top": 31,
+            "right": 33,
+            "bottom": 31
+          },
+          "sha256": "aa8091c3ac264328c0f2b63ad3804ce52007ac9348fee3e834c115a617e80543"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 65,
+            "top": 63,
+            "right": 66,
+            "bottom": 63
+          },
+          "sha256": "2959a5b11514f5bcd9a06635bea7f8a43c1b2dc7f9e43599e9dbeef5377b38cf"
+        }
+      }
+    },
+    {
+      "name": "clean_temp",
+      "sheet": 3,
+      "grid_row": 1,
+      "grid_column": 4,
+      "source_sheet_dimensions": [
+        1691,
+        930
+      ],
+      "source_component_bbox": [
+        1293,
+        125,
+        1596,
+        423
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 303,
+        "source_bbox_bottom": 298,
+        "content_width": 303,
+        "content_height": 298,
+        "transparent_padding": 49,
+        "master_canvas": 401
+      },
+      "original_dimensions": [
+        401,
+        401
+      ],
+      "original_edge_margins": {
+        "left": 49,
+        "top": 51,
+        "right": 49,
+        "bottom": 52
+      },
+      "original_sha256": "c69dc602d3d38772f2b84b124ee1c01e5af677cba2074a5b3b452597df32463f",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 2,
+            "right": 2,
+            "bottom": 2
+          },
+          "sha256": "60b0dab02d51470063c98bb9926cfd57302a0307f80f9b69378d8cdd6450094d"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 4,
+            "top": 4,
+            "right": 4,
+            "bottom": 4
+          },
+          "sha256": "16b5fa348ca61ec3743e17c2ff9533d5e6e45b7ef781a4c0a08d6a9c90723e5d"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 6,
+            "top": 7,
+            "right": 6,
+            "bottom": 6
+          },
+          "sha256": "4cb16d58a17c4501858e0caa4925c1efe28d359d5db0b5e3fab16c2b5ec820b6"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 11,
+            "top": 11,
+            "right": 11,
+            "bottom": 11
+          },
+          "sha256": "f9b4228a499c211478af5f32fc852563b3b91f2b344ac9f613c084dad11ab845"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 15,
+            "top": 16,
+            "right": 15,
+            "bottom": 16
+          },
+          "sha256": "cf669d296f9bd20f81af8e08aa3c39ea88925777fd7f824b79e339184d10dbce"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 31,
+            "top": 33,
+            "right": 31,
+            "bottom": 33
+          },
+          "sha256": "b2237035b634cad44efaeb3536dfad2a9e64fe4622bc3cbd2a1f6a8498520922"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 63,
+            "top": 65,
+            "right": 63,
+            "bottom": 66
+          },
+          "sha256": "19a048b1b055dce983bedefeac095e878483fa41b71e7f94d7b632b109aab770"
+        }
+      }
+    },
+    {
+      "name": "precision_target",
+      "sheet": 3,
+      "grid_row": 2,
+      "grid_column": 1,
+      "source_sheet_dimensions": [
+        1691,
+        930
+      ],
+      "source_component_bbox": [
+        96,
+        495,
+        401,
+        801
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 305,
+        "source_bbox_bottom": 306,
+        "content_width": 305,
+        "content_height": 306,
+        "transparent_padding": 49,
+        "master_canvas": 404
+      },
+      "original_dimensions": [
+        404,
+        404
+      ],
+      "original_edge_margins": {
+        "left": 49,
+        "top": 49,
+        "right": 50,
+        "bottom": 49
+      },
+      "original_sha256": "75e6cd8fd7097351060be8985e598ec6de75faae45d815f6df4741668d5d2609",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 2,
+            "right": 2,
+            "bottom": 2
+          },
+          "sha256": "654ad74cc44d0d07c600278a79c8ee2b7ec70b7d86cac6ee9837a2db2a15fc17"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 4,
+            "top": 4,
+            "right": 4,
+            "bottom": 5
+          },
+          "sha256": "8b3b519b2b54bfde39dad362f102c1c24dfe0ac59e0bec0e8432dcabb248ff9f"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 6,
+            "top": 6,
+            "right": 7,
+            "bottom": 7
+          },
+          "sha256": "42f230d6ed1b48c3458804756e63e7af6fe1be490724b8e92be182fc49edacf6"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 10,
+            "top": 10,
+            "right": 11,
+            "bottom": 12
+          },
+          "sha256": "dd23a4159d82744f309b788a49249ad44329d2ecaad679f17fc8672b9bd588e5"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 15,
+            "top": 15,
+            "right": 16,
+            "bottom": 16
+          },
+          "sha256": "bf48e317c376714948656c0d6ef2f23bde2c9d48fd624b1feefde46a9a6312b9"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 31,
+            "top": 31,
+            "right": 32,
+            "bottom": 31
+          },
+          "sha256": "17867eb2d5df3a0d280f4db50283b8a2f390824229b3a70324747c5f7a8e29e2"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 62,
+            "top": 62,
+            "right": 63,
+            "bottom": 62
+          },
+          "sha256": "162ec758aacd610b85a26c8adc4729a6754b3f11d5d1720e840b0edd33e6709b"
+        }
+      }
+    },
+    {
+      "name": "translate_language",
+      "sheet": 3,
+      "grid_row": 2,
+      "grid_column": 2,
+      "source_sheet_dimensions": [
+        1691,
+        930
+      ],
+      "source_component_bbox": [
+        495,
+        495,
+        803,
+        801
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 308,
+        "source_bbox_bottom": 306,
+        "content_width": 308,
+        "content_height": 306,
+        "transparent_padding": 50,
+        "master_canvas": 408
+      },
+      "original_dimensions": [
+        408,
+        408
+      ],
+      "original_edge_margins": {
+        "left": 50,
+        "top": 51,
+        "right": 50,
+        "bottom": 51
+      },
+      "original_sha256": "609cde87b9d48f1a3c6d607f13782fc0b34f4279c799edba9b0c7fdd23e75753",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 2,
+            "right": 2,
+            "bottom": 2
+          },
+          "sha256": "bb15d4a78df30f9d1836e6a8122cedc83121d00d6b3a8725accba1f5ffc3960f"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 4,
+            "top": 4,
+            "right": 4,
+            "bottom": 5
+          },
+          "sha256": "5376266cdf783fe1f4d269a5e1c2c651272428853b8b7d97ae76afa1aa3212a6"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 6,
+            "top": 6,
+            "right": 7,
+            "bottom": 7
+          },
+          "sha256": "76118e3ea01a3658eebdcf736bf94a3e279c3eca08827706ca1ba822229a473e"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 10,
+            "top": 11,
+            "right": 11,
+            "bottom": 12
+          },
+          "sha256": "7e5a8da9316b4cff551bf1a09e962bd2754b8b046de4e51921ae65afc6e21182"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 14,
+            "top": 15,
+            "right": 16,
+            "bottom": 16
+          },
+          "sha256": "1db9493275a79eaf201f093ae622bf4723ddc75ce6db53dec31cd138bc098f14"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 31,
+            "top": 32,
+            "right": 31,
+            "bottom": 33
+          },
+          "sha256": "0f403f0a0caad14acf46145eb4866512aa73caa9cf9dc5c1bae4507e19532cc6"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 63,
+            "top": 64,
+            "right": 63,
+            "bottom": 64
+          },
+          "sha256": "b3f8615cbab4a40d0e6e1fd90361f0aa1619791b94f966dd8a7c9e6459d7817b"
+        }
+      }
+    },
+    {
+      "name": "export_subtitles",
+      "sheet": 3,
+      "grid_row": 2,
+      "grid_column": 3,
+      "source_sheet_dimensions": [
+        1691,
+        930
+      ],
+      "source_component_bbox": [
+        898,
+        494,
+        1197,
+        800
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 299,
+        "source_bbox_bottom": 306,
+        "content_width": 299,
+        "content_height": 306,
+        "transparent_padding": 49,
+        "master_canvas": 404
+      },
+      "original_dimensions": [
+        404,
+        404
+      ],
+      "original_edge_margins": {
+        "left": 52,
+        "top": 49,
+        "right": 53,
+        "bottom": 49
+      },
+      "original_sha256": "920d38105853944bf37f31070ab66b3d5c10f517e248a73d5386d6ab87cf7911",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 2,
+            "right": 2,
+            "bottom": 2
+          },
+          "sha256": "869f31bbf666956505b87f382972d8e74af3a40340b7b9e87d2379fcadc5a739"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 4,
+            "top": 4,
+            "right": 4,
+            "bottom": 5
+          },
+          "sha256": "e8c6aa04e42720f145cb4d245f39c7177d3a44aa91f8fe3a7a4c3685459a0229"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 6,
+            "top": 6,
+            "right": 6,
+            "bottom": 7
+          },
+          "sha256": "4ce71f0ea8910a62e8fb5ed5e35f36f2c9ab044489cbee46f4b5c48c499a8543"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 10,
+            "top": 11,
+            "right": 11,
+            "bottom": 12
+          },
+          "sha256": "02646ba3b74da1f716a7f663745305147f9fb7d70ea112affd37f69a97efe852"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 14,
+            "top": 15,
+            "right": 15,
+            "bottom": 16
+          },
+          "sha256": "d4885831d5f3a516a5011c30fedc5670c4372ef4d24dbe58e239205429b9cde6"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 31,
+            "top": 31,
+            "right": 33,
+            "bottom": 31
+          },
+          "sha256": "3c3824e9580d49280cf88e4844ba0c2c9d2c6b1d973396a8a1046f928ecd6d9e"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 64,
+            "top": 62,
+            "right": 68,
+            "bottom": 62
+          },
+          "sha256": "f4023b6024a174e8018ace5607cc0b554e87eafd2caf434cf9505e85823f9a10"
+        }
+      }
+    },
+    {
+      "name": "export_timeline",
+      "sheet": 3,
+      "grid_row": 2,
+      "grid_column": 4,
+      "source_sheet_dimensions": [
+        1691,
+        930
+      ],
+      "source_component_bbox": [
+        1294,
+        494,
+        1594,
+        800
+      ],
+      "crop": {
+        "source_bbox_left": 0,
+        "source_bbox_top": 0,
+        "source_bbox_right": 300,
+        "source_bbox_bottom": 306,
+        "content_width": 300,
+        "content_height": 306,
+        "transparent_padding": 49,
+        "master_canvas": 404
+      },
+      "original_dimensions": [
+        404,
+        404
+      ],
+      "original_edge_margins": {
+        "left": 52,
+        "top": 49,
+        "right": 52,
+        "bottom": 49
+      },
+      "original_sha256": "f24d6f5e80644232c708260b35cfa86199a06a8b148a6c1088e8a2d4975682d4",
+      "outputs": {
+        "32": {
+          "dimensions": [
+            32,
+            32
+          ],
+          "edge_margins": {
+            "left": 2,
+            "top": 2,
+            "right": 2,
+            "bottom": 2
+          },
+          "sha256": "a44e86fd91fc41f62aa2faff0b6454a1c39f40a6cd10bd57992b46600412ac0e"
+        },
+        "48": {
+          "dimensions": [
+            48,
+            48
+          ],
+          "edge_margins": {
+            "left": 4,
+            "top": 4,
+            "right": 4,
+            "bottom": 5
+          },
+          "sha256": "e36452c2f73b41e6b80ed5c2b9fa29ca067de92ae043768ce14ca58c615f634f"
+        },
+        "64": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "edge_margins": {
+            "left": 6,
+            "top": 6,
+            "right": 6,
+            "bottom": 7
+          },
+          "sha256": "741dc6de3256d4590ca15181579c6e1d76e16109cebbb9f2b058e232b93a02be"
+        },
+        "96": {
+          "dimensions": [
+            96,
+            96
+          ],
+          "edge_margins": {
+            "left": 11,
+            "top": 10,
+            "right": 11,
+            "bottom": 12
+          },
+          "sha256": "550193b19c767234d5d0d38e57070ad4f77c150252f4b7c5f4ada5f2381d1822"
+        },
+        "128": {
+          "dimensions": [
+            128,
+            128
+          ],
+          "edge_margins": {
+            "left": 15,
+            "top": 15,
+            "right": 15,
+            "bottom": 16
+          },
+          "sha256": "d1d815d72aebb2603ff157dd689cd8eab4502ece17cb26fa895b96a816dfc23d"
+        },
+        "256": {
+          "dimensions": [
+            256,
+            256
+          ],
+          "edge_margins": {
+            "left": 33,
+            "top": 31,
+            "right": 33,
+            "bottom": 31
+          },
+          "sha256": "c7ea5ca4c2dbfb9461f6ad67049e8180748dcac3a0703a4dc4960c556d5bf5b8"
+        },
+        "512": {
+          "dimensions": [
+            512,
+            512
+          ],
+          "edge_margins": {
+            "left": 66,
+            "top": 62,
+            "right": 66,
+            "bottom": 62
+          },
+          "sha256": "59f617d0a71ba7d5486f2e45cd025aa7a6746e88103f28fae85f7b5529762bf5"
+        }
+      }
+    }
+  ],
+  "preview_sha256": {
+    "large": "7579c72d8716198e319ebccf8e3211e2bf5219f5fa70887c219307ce65aca531",
+    "32px": "bb9d18d3470f569e0ae5652ae2208aa7cdc2af8b446486b6ba519dc793097635"
+  }
+}

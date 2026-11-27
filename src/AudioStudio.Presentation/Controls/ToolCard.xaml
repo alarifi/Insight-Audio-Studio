@@ -1,0 +1,112 @@
+﻿<UserControl x:Class="AudioStudio.Presentation.Controls.ToolCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             x:Name="Root"
+             Height="154" MaxWidth="320" MinWidth="260">
+    <Button Command="{Binding Command, ElementName=Root}"
+            CommandParameter="{Binding CommandParameter, ElementName=Root}"
+            Cursor="Hand" Margin="2"
+            HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+        <Button.Template>
+            <ControlTemplate TargetType="Button">
+                <!-- Dashboard card: larger breathing room while preserving the title/icon relationship. -->
+                <Border x:Name="CardBorder"
+                        Background="{StaticResource CardGradient}"
+                        BorderBrush="{Binding AccentColor, ElementName=Root}"
+                        BorderThickness="1,1,2.5,1"
+                        CornerRadius="10"
+                        Padding="14,10,14,12">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{Binding AccentShadowColor, ElementName=Root}"
+                                          BlurRadius="12" ShadowDepth="2" Opacity="0.32"/>
+                    </Border.Effect>
+
+                    <Grid FlowDirection="{DynamicResource AppFlowDirection}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Keep the established icon position; only add optical breathing room. -->
+                        <Border Grid.Column="0"
+                                Width="68" Height="68"
+                                CornerRadius="10"
+                                Background="#131722"
+                                BorderBrush="#242B3E"
+                                BorderThickness="1"
+                                Padding="6"
+                                VerticalAlignment="Center">
+                            <Grid>
+                                <Image Source="{Binding Icon, ElementName=Root}"
+                                       Stretch="Uniform"
+                                       Opacity="0.82">
+                                    <Image.Effect>
+                                        <BlurEffect Radius="15"/>
+                                    </Image.Effect>
+                                </Image>
+                                <Image Source="{Binding Icon, ElementName=Root}"
+                                       RenderOptions.BitmapScalingMode="HighQuality"
+                                       Stretch="Uniform"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Fixed title/description zones prevent the description from touching the white title. -->
+                        <Grid Grid.Column="1"
+                              Margin="10,0,8,0"
+                              VerticalAlignment="Center">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="24"/>
+                                <RowDefinition Height="8"/>
+                                <RowDefinition Height="38"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0"
+                                       Text="{Binding Title, ElementName=Root}"
+                                       FontSize="14.5"
+                                       FontWeight="Bold"
+                                       Foreground="#FFFFFF"
+                                       VerticalAlignment="Center"
+                                       TextWrapping="NoWrap"
+                                       TextTrimming="None"/>
+
+                            <TextBlock Grid.Row="2"
+                                       Text="{Binding Description, ElementName=Root}"
+                                       FontSize="11.5"
+                                       Foreground="#CCD5DF"
+                                       TextWrapping="Wrap"
+                                       TextTrimming="None"
+                                       LineHeight="18"
+                                       LineStackingStrategy="BlockLineHeight"
+                                       VerticalAlignment="Top"/>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="CardBorder" Property="Background" Value="#1C2332"/>
+                        <Setter TargetName="CardBorder" Property="BorderThickness" Value="1.5,1.5,3.5,1.5"/>
+                        <Setter TargetName="CardBorder" Property="Effect">
+                            <Setter.Value>
+                                <DropShadowEffect Color="{Binding AccentShadowColor, ElementName=Root}"
+                                                  BlurRadius="20" ShadowDepth="0" Opacity="0.56"/>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                    <Trigger Property="IsPressed" Value="True">
+                        <Setter TargetName="CardBorder" Property="Background" Value="#161C26"/>
+                        <Setter TargetName="CardBorder" Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                        <Setter TargetName="CardBorder" Property="RenderTransform">
+                            <Setter.Value>
+                                <ScaleTransform ScaleX="0.985" ScaleY="0.985"/>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+        </Button.Template>
+    </Button>
+</UserControl>
