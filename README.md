@@ -15,7 +15,7 @@
 
 ---
 
-[Official product page · صفحة البرنامج الرسمية](https://software.insight-ye.com/software/insight-audio-studio)
+[Official Product Page (English)](https://software.insight-ye.com/software/insight-audio-studio) · [صفحة البرنامج الرسمية (بالعربية)](https://software.insight-ye.com/ar/software/insight-audio-studio)
 
 ## 🌟 About Insight Audio Studio
 
