@@ -15,6 +15,8 @@
 
 ---
 
+[Official Product Page (English)](https://software.insight-ye.com/software/insight-audio-studio) · [صفحة البرنامج الرسمية (بالعربية)](https://software.insight-ye.com/ar/software/insight-audio-studio)
+
 ## 🌟 About Insight Audio Studio
 
 **Insight Audio Studio** is a fast, modern, standalone Windows desktop audio studio powered by state-of-the-art Artificial Intelligence and `FFmpeg` processing. Whether you are isolating vocals from music, transcribing hours of speech into accurate subtitles, repairing corrupted audio files, mastering loudness for streaming platforms, creating 3D/8D spatial audio, or batch-editing metadata and cover art — **everything is unified inside one sleek, dark-themed studio**.
