@@ -74,44 +74,7 @@ namespace AudioStudio.Infrastructure.Services
             var (fileName, url, _) = GetModelDownloadSpec(modelType);
             string targetDir = SharedResourceResolver.GetWhisperModelsTargetDirectory(toolsDirectory);
             string finalPath = Path.Combine(targetDir, fileName);
-            string tempPath = finalPath + ".downloading";
-
-            using var httpClient = new HttpClient { Timeout = TimeSpan.FromHours(4) };
-            using var response = await httpClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
-            response.EnsureSuccessStatusCode();
-
-            long totalBytes = response.Content.Headers.ContentLength ?? -1L;
-            long downloadedBytes = 0L;
-
-            try
-            {
-                await using (var contentStream = await response.Content.ReadAsStreamAsync(cancellationToken))
-                await using (var fileStream = new FileStream(tempPath, FileMode.Create, FileAccess.Write, FileShare.None, 81920, true))
-                {
-                    var buffer = new byte[81920];
-                    int read;
-                    while ((read = await contentStream.ReadAsync(buffer.AsMemory(0, buffer.Length), cancellationToken)) > 0)
-                    {
-                        await fileStream.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
-                        downloadedBytes += read;
-                        double percent = totalBytes > 0 ? (double)downloadedBytes * 100.0 / totalBytes : 0.0;
-                        progress?.Report((percent, downloadedBytes, totalBytes));
-                    }
-                }
-
-                if (File.Exists(finalPath))
-                    File.Delete(finalPath);
-                File.Move(tempPath, finalPath);
-                return finalPath;
-            }
-            catch
-            {
-                if (File.Exists(tempPath))
-                {
-                    try { File.Delete(tempPath); } catch { }
-                }
-                throw;
-            }
+            return await OfficialToolDownloader.DownloadFileAsync(url, finalPath, progress, cancellationToken);
         }
 
         public async Task<TranscriptionResult> TranscribeAsync(

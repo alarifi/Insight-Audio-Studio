@@ -44,21 +44,22 @@ namespace AudioStudio.Infrastructure.Services
             return null;
         }
 
-        public static string ResolveWhisperModel(string fileName, string localFallbackDir)
-        {
-            string? sharedRoot = GetSharedAiModelsRoot();
-            if (sharedRoot != null)
-            {
-                string sharedModelPath = Path.Combine(sharedRoot, "01_Speech_to_Text", "Whisper", "models", fileName);
-                if (File.Exists(sharedModelPath))
-                    return sharedModelPath;
-            }
+        // ResolveWhisperModel moved next to GetWhisperModelsTargetDirectory above
 
-            return Path.Combine(localFallbackDir, fileName);
-        }
+        public static string GetUserToolsDirectory() => Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "Insight Audio Studio",
+            "tools");
 
         public static string ResolveKimVocalModel(string localFallbackPath)
         {
+            if (File.Exists(localFallbackPath))
+                return localFallbackPath;
+
+            string userModelPath = Path.Combine(GetUserToolsDirectory(), "Kim_Vocal_2.onnx");
+            if (File.Exists(userModelPath))
+                return userModelPath;
+
             string? sharedRoot = GetSharedAiModelsRoot();
             if (sharedRoot != null)
             {
@@ -68,6 +69,20 @@ namespace AudioStudio.Infrastructure.Services
             }
 
             return localFallbackPath;
+        }
+
+        public static string GetKimVocalTargetPath(string localToolsDir)
+        {
+            string? sharedRoot = GetSharedAiModelsRoot();
+            if (sharedRoot != null)
+            {
+                string sharedDir = Path.Combine(sharedRoot, "01_Speech_to_Text", "Vocal_Remover_UVR");
+                Directory.CreateDirectory(sharedDir);
+                return Path.Combine(sharedDir, "Kim_Vocal_2.onnx");
+            }
+
+            string writableDir = OfficialToolDownloader.GetWritableToolsDirectory(localToolsDir);
+            return Path.Combine(writableDir, "Kim_Vocal_2.onnx");
         }
 
         public static string ResolveVoskModel(string modelFolderName, string localFallbackDir)
@@ -106,9 +121,27 @@ namespace AudioStudio.Infrastructure.Services
                 return sharedModelsDir;
             }
 
-            string localModelsDir = Path.Combine(localToolsDir, "Whisper", "models");
+            string writableToolsDir = OfficialToolDownloader.GetWritableToolsDirectory(localToolsDir);
+            string localModelsDir = Path.Combine(writableToolsDir, "Whisper", "models");
             Directory.CreateDirectory(localModelsDir);
             return localModelsDir;
+        }
+
+        public static string ResolveWhisperModel(string fileName, string localFallbackDir)
+        {
+            string? sharedRoot = GetSharedAiModelsRoot();
+            if (sharedRoot != null)
+            {
+                string sharedModelPath = Path.Combine(sharedRoot, "01_Speech_to_Text", "Whisper", "models", fileName);
+                if (File.Exists(sharedModelPath))
+                    return sharedModelPath;
+            }
+
+            string userModelPath = Path.Combine(GetUserToolsDirectory(), "Whisper", "models", fileName);
+            if (File.Exists(userModelPath))
+                return userModelPath;
+
+            return Path.Combine(localFallbackDir, fileName);
         }
 
         public static string ResolveFfmpegExecutable(string toolsDirectory, string executableName = "ffmpeg.exe")
@@ -116,6 +149,10 @@ namespace AudioStudio.Infrastructure.Services
             string localPath = Path.Combine(toolsDirectory, executableName);
             if (File.Exists(localPath))
                 return localPath;
+
+            string userPath = Path.Combine(GetUserToolsDirectory(), executableName);
+            if (File.Exists(userPath))
+                return userPath;
 
             string? sharedRoot = GetSharedAiModelsRoot();
             if (sharedRoot != null)

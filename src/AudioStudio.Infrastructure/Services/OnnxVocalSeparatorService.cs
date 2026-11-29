@@ -19,7 +19,6 @@ namespace AudioStudio.Infrastructure.Services
     /// </summary>
     public sealed class OnnxVocalSeparatorService : IVocalSeparatorService
     {
-        private readonly string _onnxModelPath;
         private readonly IStorageService _storageService;
 
         public OnnxVocalSeparatorService(
@@ -28,9 +27,18 @@ namespace AudioStudio.Infrastructure.Services
         {
             _storageService = storageService ?? throw new ArgumentNullException(nameof(storageService));
             _ = audioProcessor ?? throw new ArgumentNullException(nameof(audioProcessor));
+        }
 
-            string defaultLocalPath = Path.Combine(storageService.GetToolsDirectory(), "Kim_Vocal_2.onnx");
-            _onnxModelPath = SharedResourceResolver.ResolveKimVocalModel(defaultLocalPath);
+        public static bool IsModelInstalled(string toolsDirectory)
+        {
+            string defaultLocalPath = Path.Combine(toolsDirectory, "Kim_Vocal_2.onnx");
+            return File.Exists(SharedResourceResolver.ResolveKimVocalModel(defaultLocalPath));
+        }
+
+        private string ResolveOnnxModelPath()
+        {
+            string defaultLocalPath = Path.Combine(_storageService.GetToolsDirectory(), "Kim_Vocal_2.onnx");
+            return SharedResourceResolver.ResolveKimVocalModel(defaultLocalPath);
         }
 
         public async Task<(string cleanVoicePath, string isolatedMusicPath)> SeparateVocalsAsync(
@@ -44,8 +52,9 @@ namespace AudioStudio.Infrastructure.Services
             if (!File.Exists(inputWavPath))
                 throw new FileNotFoundException("ملف WAV المطلوب فصله غير موجود.", inputWavPath);
 
-            if (!File.Exists(_onnxModelPath))
-                throw new FileNotFoundException("نموذج Kim_Vocal_2.onnx غير موجود.", _onnxModelPath);
+            string onnxModelPath = ResolveOnnxModelPath();
+            if (!File.Exists(onnxModelPath))
+                throw new FileNotFoundException("نموذج Kim_Vocal_2.onnx غير موجود.", onnxModelPath);
 
             Directory.CreateDirectory(outputDirectory);
             progressCallback?.Invoke(5);
@@ -55,7 +64,7 @@ namespace AudioStudio.Infrastructure.Services
                 cancellationToken.ThrowIfCancellationRequested();
 
                 // 1. تحميل إعدادات نموذج MDX ديناميكيًا من ملف mdx_model_data.json
-                var config = MdxModelConfig.Load(_onnxModelPath, _storageService.GetToolsDirectory());
+                var config = MdxModelConfig.Load(onnxModelPath, _storageService.GetToolsDirectory());
                 progressCallback?.Invoke(10);
 
                 // 2. قراءة صوت الإدخال WAV بصيغة Stereo float PCM
@@ -76,7 +85,7 @@ namespace AudioStudio.Infrastructure.Services
                 // 4. إعداد جلسة ONNX Runtime بحسب جهاز المعالجة المطلوب (Auto / CPU / CUDA) عبر OnnxSessionFactory
                 var availProviders = OrtEnv.Instance().GetAvailableProviders();
                 Debug.WriteLine($"[ONNX TEST] Available Providers Before Session: {string.Join(", ", availProviders)}");
-                using var session = OnnxSessionFactory.CreateSession(_onnxModelPath, device);
+                using var session = OnnxSessionFactory.CreateSession(onnxModelPath, device);
                 Debug.WriteLine($"[ONNX TEST] Session Created successfully for device: {device}");
                 PerformanceProfiler.IsOrtSessionReused = true;
                 string inputName = session.InputMetadata.Keys.First();

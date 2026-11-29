@@ -1,9 +1,12 @@
 <Application x:Class="AudioStudio.Presentation.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:helpers="clr-namespace:AudioStudio.Presentation.Helpers"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
         <ResourceDictionary>
+            <helpers:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" Invert="False"/>
+            <helpers:BooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter" Invert="True"/>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Themes/DarkGlassTheme.xaml"/>
                 <ResourceDictionary Source="Assets/Icons.xaml"/>

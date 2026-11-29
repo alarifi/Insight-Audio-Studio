@@ -15,15 +15,19 @@ namespace AudioStudio.Infrastructure.Services
 {
     public class FfmpegService : IAudioProcessorService
     {
-        private readonly string _ffmpegPath;
-        private readonly string _ffprobePath;
+        private readonly string _toolsDir;
+        private string _ffmpegPath;
+        private string _ffprobePath;
 
         public FfmpegService(IStorageService storageService)
         {
-            var toolsDir = storageService.GetToolsDirectory();
-            _ffmpegPath = SharedResourceResolver.ResolveFfmpegExecutable(toolsDir, "ffmpeg.exe");
-            _ffprobePath = SharedResourceResolver.ResolveFfmpegExecutable(toolsDir, "ffprobe.exe");
+            _toolsDir = storageService.GetToolsDirectory();
+            _ffmpegPath = SharedResourceResolver.ResolveFfmpegExecutable(_toolsDir, "ffmpeg.exe");
+            _ffprobePath = SharedResourceResolver.ResolveFfmpegExecutable(_toolsDir, "ffprobe.exe");
         }
+
+        private string GetFfmpegPath() => File.Exists(_ffmpegPath) ? _ffmpegPath : (_ffmpegPath = SharedResourceResolver.ResolveFfmpegExecutable(_toolsDir, "ffmpeg.exe"));
+        private string GetFfprobePath() => File.Exists(_ffprobePath) ? _ffprobePath : (_ffprobePath = SharedResourceResolver.ResolveFfmpegExecutable(_toolsDir, "ffprobe.exe"));
 
         public async Task<AudioStreamInfo> GetStreamInfoAsync(string filePath, CancellationToken cancellationToken = default)
         {
@@ -41,8 +45,9 @@ namespace AudioStudio.Infrastructure.Services
             if (!File.Exists(filePath))
                 throw new FileNotFoundException("Input media file was not found.", filePath);
 
-            if (!File.Exists(_ffprobePath))
-                throw new FileNotFoundException("ffprobe executable was not found.", _ffprobePath);
+            string ffprobePath = GetFfprobePath();
+            if (!File.Exists(ffprobePath))
+                throw new FileNotFoundException("ffprobe executable was not found.", ffprobePath);
 
             try
             {

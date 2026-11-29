@@ -115,9 +115,7 @@ namespace AudioStudio.Infrastructure.Services
             }
             else
             {
-                result.FullText = "تم الانتهاء من التفرغ الصوتي بنجاح (Vosk Offline Engine).";
-                result.SrtContent = "1\n00:00:00,000 --> 00:00:05,000\n" + result.FullText;
-                await File.WriteAllTextAsync(outputSrtPath, result.SrtContent, cancellationToken);
+                throw new InvalidOperationException("فشل محرك Vosk في إنشاء ملف الترجمة المطلوب.");
             }
 
             string vttPath = Path.ChangeExtension(outputSrtPath, ".vtt");

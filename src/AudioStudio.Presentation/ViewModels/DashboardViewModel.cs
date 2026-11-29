@@ -301,6 +301,59 @@ namespace AudioStudio.Presentation.ViewModels
             }
         }
 
+        private async Task<bool> DownloadOfficialPackageAsync(
+            string packageDisplayName,
+            Func<IProgress<(double Percent, long DownloadedBytes, long TotalBytes)>, CancellationToken, Task> downloadAction)
+        {
+            if (IsDownloadingModel) return false;
+
+            _modelDownloadCts = new CancellationTokenSource();
+            IsDownloadingModel = true;
+            ModelDownloadProgress = 0;
+            ModelDownloadStatusText = LanguageService.IsArabic
+                ? $"جارٍ تحميل {packageDisplayName}..."
+                : $"Downloading {packageDisplayName}...";
+
+            try
+            {
+                var progress = new Progress<(double Percent, long DownloadedBytes, long TotalBytes)>(info =>
+                {
+                    ModelDownloadProgress = info.Percent;
+                    double dlMb = info.DownloadedBytes / (1024.0 * 1024.0);
+                    double totalMb = info.TotalBytes > 0 ? info.TotalBytes / (1024.0 * 1024.0) : 0;
+                    ModelDownloadStatusText = totalMb > 0
+                        ? $"{packageDisplayName}: {info.Percent:F1}%  ({dlMb:F0} MB / {totalMb:F0} MB)"
+                        : $"{packageDisplayName}: {dlMb:F1} MB";
+                });
+
+                await downloadAction(progress, _modelDownloadCts.Token);
+                ProgressMessage = LanguageService.IsArabic
+                    ? $"تم تحميل {packageDisplayName} بنجاح."
+                    : $"{packageDisplayName} downloaded successfully.";
+                return true;
+            }
+            catch (OperationCanceledException)
+            {
+                ProgressMessage = LanguageService.IsArabic ? "تم إلغاء التحميل." : "Download cancelled.";
+                return false;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    LanguageService.IsArabic ? $"تعذر التحميل:\n{ex.Message}" : $"Download failed:\n{ex.Message}",
+                    "Insight Audio Studio",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+                return false;
+            }
+            finally
+            {
+                IsDownloadingModel = false;
+                _modelDownloadCts?.Dispose();
+                _modelDownloadCts = null;
+            }
+        }
+
         private void CancelModelDownload()
         {
             _modelDownloadCts?.Cancel();
@@ -621,6 +674,44 @@ namespace AudioStudio.Presentation.ViewModels
                 if (!downloaded) return;
             }
 
+            string toolsDir = _storageService.GetToolsDirectory();
+            string ffmpegExe = SharedResourceResolver.ResolveFfmpegExecutable(toolsDir, "ffmpeg.exe");
+            if (!File.Exists(ffmpegExe))
+            {
+                var answer = MessageBox.Show(
+                    LanguageService.IsArabic
+                        ? "أداة FFmpeg غير موجودة على جهازك.\nهل تريد تحميلها تلقائياً من المصدر الرسمي الآن؟"
+                        : "FFmpeg is not installed on your system.\nDownload it automatically from the official source now?",
+                    "Insight Audio Studio",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
+
+                if (answer != MessageBoxResult.Yes) return;
+
+                bool ok = await DownloadOfficialPackageAsync(
+                    "FFmpeg (~90 MB)",
+                    (prog, token) => OfficialToolDownloader.DownloadFfmpegSuiteAsync(toolsDir, prog, token));
+                if (!ok) return;
+            }
+
+            if (requiresSeparation && !OnnxVocalSeparatorService.IsModelInstalled(toolsDir))
+            {
+                var answer = MessageBox.Show(
+                    LanguageService.IsArabic
+                        ? "نموذج عزل الصوت (Kim_Vocal_2.onnx — ~64 MB) غير محمّل.\nهل تريد تحميله الآن من المصدر الرسمي؟"
+                        : "Vocal separation model (Kim_Vocal_2.onnx — ~64 MB) is not downloaded.\nDownload it now from the official source?",
+                    "Insight Audio Studio",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
+
+                if (answer != MessageBoxResult.Yes) return;
+
+                bool ok = await DownloadOfficialPackageAsync(
+                    "Kim_Vocal_2.onnx (~64 MB)",
+                    (prog, token) => OfficialToolDownloader.DownloadKimVocalModelAsync(toolsDir, prog, token));
+                if (!ok) return;
+            }
+
             string? tempWav = null;
 
             _processingCts = new CancellationTokenSource();
@@ -681,7 +772,7 @@ namespace AudioStudio.Presentation.ViewModels
                         ProgressMessage = "🧠 فصل الصوت والغناء بالذكاء الاصطناعي...";
                         var (clean, music) = await _vocalSeparator.SeparateVocalsAsync(
                             tempWav, outputDirectory, baseName,
-                            p => ProgressValue = 25 + (int)(p * 0.75), default, SelectedProcessingDevice);
+                            p => ProgressValue = 25 + (int)(p * 0.75), cancellationToken, SelectedProcessingDevice);
 
                         CleanSpeechPath = clean;
                         IsolatedMusicPath = string.Empty;
@@ -696,7 +787,7 @@ namespace AudioStudio.Presentation.ViewModels
                         ProgressMessage = "🧠 فصل الموسيقى والخلفية بالذكاء الاصطناعي...";
                         var (clean, music) = await _vocalSeparator.SeparateVocalsAsync(
                             tempWav, outputDirectory, baseName,
-                            p => ProgressValue = 25 + (int)(p * 0.75), default, SelectedProcessingDevice);
+                            p => ProgressValue = 25 + (int)(p * 0.75), cancellationToken, SelectedProcessingDevice);
 
                         CleanSpeechPath = string.Empty;
                         IsolatedMusicPath = music;
@@ -711,19 +802,19 @@ namespace AudioStudio.Presentation.ViewModels
                         ProgressMessage = "🧠 [المرحلة 1 من 2]: فصل الصوت والغناء بالذكاء الاصطناعي...";
                         var (clean, music) = await _vocalSeparator.SeparateVocalsAsync(
                             tempWav, outputDirectory, baseName,
-                            p => ProgressValue = p, default, SelectedProcessingDevice);
+                            p => ProgressValue = p, cancellationToken, SelectedProcessingDevice);
 
                         CleanSpeechPath = clean;
                         IsolatedMusicPath = string.Empty;
                         DeleteFileIfExists(music);
 
                         ProgressValue = 100;
-                        await Task.Delay(300);
+                        await Task.Delay(300, cancellationToken);
                         ProgressValue = 0;
                         ProgressMessage = "⚡ [المرحلة 2 من 2]: التعرف الصوتي بالذكاء الاصطناعي...";
                         var transResult = await _transcriptionService.TranscribeAsync(
                             clean, SelectedAIModel, SelectedLanguage,
-                            p => ProgressValue = p, default, baseName,
+                            p => ProgressValue = p, cancellationToken, baseName,
                             SelectedTranscriptionTask, SelectedProcessingDevice,
                             ExportSrt, ExportVtt, ExportTxt, ExportJson, ExportLrc,
                             msg => ProgressMessage = msg, outputDirectory);
@@ -742,18 +833,18 @@ namespace AudioStudio.Presentation.ViewModels
                         ProgressMessage = "🧠 [المرحلة 1 من 2]: فصل الصوت والغناء والموسيقى بالذكاء الاصطناعي...";
                         var (clean, music) = await _vocalSeparator.SeparateVocalsAsync(
                             tempWav, outputDirectory, baseName,
-                            p => ProgressValue = p, default, SelectedProcessingDevice);
+                            p => ProgressValue = p, cancellationToken, SelectedProcessingDevice);
 
                         CleanSpeechPath = clean;
                         IsolatedMusicPath = music;
 
                         ProgressValue = 100;
-                        await Task.Delay(300);
+                        await Task.Delay(300, cancellationToken);
                         ProgressValue = 0;
                         ProgressMessage = "⚡ [المرحلة 2 من 2]: التعرف الصوتي بالذكاء الاصطناعي...";
                         var transResult = await _transcriptionService.TranscribeAsync(
                             clean, SelectedAIModel, SelectedLanguage,
-                            p => ProgressValue = p, default, baseName,
+                            p => ProgressValue = p, cancellationToken, baseName,
                             SelectedTranscriptionTask, SelectedProcessingDevice,
                             ExportSrt, ExportVtt, ExportTxt, ExportJson, ExportLrc,
                             msg => ProgressMessage = msg, outputDirectory);
